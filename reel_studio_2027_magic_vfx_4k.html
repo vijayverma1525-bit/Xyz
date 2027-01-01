@@ -1,0 +1,4798 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>2026 → 2027 Cinema Magic VFX • 4K Shayari Reel Studio ✨🌌</title>
+<meta name="description" content="अपनी फ़ोटो, मनपसंद शायरी और MP3 या वीडियो के ऑडियो के साथ HD, 2K और 4K वायरल 2026→2027 रील वीडियो बनाएँ।">
+<meta name="theme-color" content="#07050f">
+<style>
+  :root {
+    --bg: #07050f;
+    --panel: #130e20;
+    --panel-2: #1d1532;
+    --gold: #ffd700;
+    --amber: #ff9f1c;
+    --pink: #ff2e88;
+    --cyan: #00e5ff;
+    --green: #22c55e;
+    --white: #ffffff;
+    --soft: rgba(255, 248, 242, 0.92);
+    --muted: rgba(220, 210, 232, 0.72);
+    --border: rgba(255, 215, 0, 0.30);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100dvh;
+    background: linear-gradient(180deg, #170a2c 0%, #090612 45%, #040308 100%);
+    color: var(--white);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .header {
+    width: 100%;
+    padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+    text-align: center;
+    background: rgba(8, 5, 16, 0.96);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+  }
+  .pill-top {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    background: rgba(255, 215, 0, 0.12);
+    border: 1px solid rgba(255, 215, 0, 0.42);
+    margin-bottom: 5px;
+  }
+  .header h1 {
+    font-size: clamp(19px, 5.2vw, 27px);
+    font-weight: 900;
+    line-height: 1.22;
+  }
+  .header h1 span { color: var(--gold); }
+  .header p {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Layout */
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 12px 34px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (min-width: 880px) {
+    .wrap {
+      grid-template-columns: 390px 1fr;
+      gap: 22px;
+      padding: 20px 22px 42px;
+    }
+    .stage-col { position: sticky; top: 14px; }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.54);
+  }
+
+  /* Preview Column */
+  .stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .live-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .dot.rec {
+    background: #ef4444;
+    box-shadow: 0 0 10px #ef4444;
+  }
+  .stage-btns { display: flex; gap: 6px; }
+  .mini-pill {
+    cursor: pointer;
+    border: 1px solid rgba(255, 215, 0, 0.52);
+    background: rgba(255, 159, 28, 0.16);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .mini-pill.playing {
+    background: var(--gold);
+    color: #1c0512;
+    border-color: #ffffff;
+  }
+
+  /* Drag Target Switcher above Canvas */
+  .drag-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .ds-btn {
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .ds-btn.active {
+    border-color: var(--gold);
+    background: rgba(255, 215, 0, 0.16);
+    color: #ffffff;
+  }
+
+  .canvas-box {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #030207;
+    border-radius: 14px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  #reelCanvas {
+    display: block;
+    width: 100%;
+    max-width: 305px;
+    max-height: 56dvh;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 11px;
+    background: #05050a;
+    cursor: grab;
+    touch-action: none;
+  }
+  #reelCanvas:active { cursor: grabbing; }
+
+  .rec-tag {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 4px 13px;
+    border-radius: 999px;
+    display: none;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .rec-tag.show { display: inline-block; }
+
+  .tl-wrap {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-wrap input[type="range"] {
+    flex: 1;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+
+  .adjust-panel {
+    margin-top: 8px;
+    padding: 9px 10px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 215, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sl-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--soft);
+  }
+  .sl-row span.sl-lbl { min-width: 78px; }
+  .sl-row input[type="range"] { flex: 1; accent-color: var(--amber); cursor: pointer; }
+  .sl-row.hidden { display: none; }
+
+  .hint-sm {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Controls Column */
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .lbl-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .lbl-hd small { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+  /* Upload Zones (Native Direct Overlay File Picker) */
+  .up-zone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    border: 1.5px dashed rgba(255, 215, 0, 0.65);
+    background: linear-gradient(135deg, rgba(255, 159, 28, 0.13), rgba(255, 46, 136, 0.08));
+    overflow: hidden;
+  }
+  .up-zone.music-up {
+    border-color: rgba(0, 229, 255, 0.65);
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.11), rgba(255, 46, 136, 0.08));
+  }
+  .up-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .uz-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .uz-th {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--gold);
+    background: rgba(255, 215, 0, 0.14);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    overflow: hidden;
+  }
+  .uz-th img { width: 100%; height: 100%; object-fit: cover; }
+  .uz-tx { min-width: 0; }
+  .uz-tx strong {
+    display: block; font-size: 13px; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .uz-tx span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .uz-r { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .uz-go {
+    background: var(--gold);
+    color: #1c0512;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 6px 13px;
+    border-radius: 999px;
+  }
+  .uz-go.cyan { background: var(--cyan); color: #051620; }
+  .uz-del {
+    position: relative;
+    z-index: 4;
+    display: none;
+    cursor: pointer;
+    border: 1px solid rgba(239, 68, 68, 0.65);
+    background: rgba(239, 68, 68, 0.28);
+    color: #fecaca;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 999px;
+  }
+  .uz-del.show { display: inline-block; }
+
+  /* Duration & Trim Box */
+  .dur-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 229, 255, 0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dur-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+  .preset-durs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .dp-btn {
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 215, 0, 0.36);
+    background: transparent;
+    color: var(--soft);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .dp-btn.active {
+    background: var(--gold);
+    color: #1a0410;
+    border-color: #ffffff;
+  }
+  .trim-grid {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .trim-grid.show { display: grid; }
+  .trim-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--soft);
+  }
+  .trim-item input[type="range"] { width: 100%; accent-color: var(--cyan); }
+
+  /* Shayari Studio Box */
+  .shayari-studio {
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: rgba(255, 46, 136, 0.07);
+    border: 1px solid rgba(255, 133, 179, 0.36);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .sh-chip {
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 133, 179, 0.42);
+    background: rgba(255, 46, 136, 0.14);
+    color: var(--soft);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .sh-chip.active {
+    background: var(--pink);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+  .sh-textarea {
+    width: 100%;
+    min-height: 76px;
+    resize: vertical;
+    background: #080512;
+    border: 1.5px solid rgba(255, 215, 0, 0.32);
+    border-radius: 11px;
+    padding: 9px 11px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.55;
+    outline: none;
+  }
+  .sh-textarea:focus { border-color: var(--gold); }
+
+  .sh-sliders {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  @media (min-width: 540px) {
+    .sh-sliders { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  }
+  .sh-sl-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--soft);
+  }
+  .sh-sl-item input[type="range"] { width: 100%; accent-color: var(--pink); }
+
+  .sh-style-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sh-mini-group { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+  .sh-opt {
+    cursor: pointer;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--soft);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .sh-opt.active {
+    background: var(--gold);
+    color: #1c0512;
+    border-color: #ffffff;
+  }
+
+  /* Mode Switcher & Quality Selector */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .m-btn {
+    cursor: pointer;
+    padding: 9px 6px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background: var(--panel-2);
+    color: var(--soft);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .m-btn strong { font-size: 11.5px; color: #fff; }
+  .m-btn small { font-size: 10px; color: var(--muted); }
+  .m-btn.active {
+    border-color: var(--gold);
+    background: rgba(255, 215, 0, 0.14);
+  }
+
+  /* 4-Mode Impossible Cinema VFX Spark Selector */
+  .vfx-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  @media (min-width: 520px) {
+    .vfx-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .vfx-btn {
+    cursor: pointer;
+    padding: 9px 6px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 133, 179, 0.25);
+    background: linear-gradient(145deg, rgba(29, 21, 50, 0.95), rgba(18, 12, 34, 0.95));
+    color: var(--soft);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .vfx-btn strong { font-size: 11.5px; color: #ffffff; }
+  .vfx-btn small { font-size: 9.8px; color: var(--muted); }
+  .vfx-btn.active {
+    border-color: var(--pink);
+    background: linear-gradient(145deg, rgba(255, 46, 136, 0.22), rgba(255, 215, 0, 0.14));
+    box-shadow: 0 0 16px rgba(255, 46, 136, 0.26);
+  }
+  .vfx-btn.active strong { color: var(--gold); }
+
+  /* 4-Tier Quality Selector (720p, 1080p HD, 2K, 4K) */
+  .qual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  @media (min-width: 520px) {
+    .qual-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .q-btn {
+    cursor: pointer;
+    padding: 9px 6px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    background: var(--panel-2);
+    color: var(--soft);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .q-btn strong { font-size: 12.5px; color: #ffffff; }
+  .q-btn small { font-size: 10px; color: var(--muted); }
+  .q-btn.active {
+    border-color: var(--cyan);
+    background: rgba(0, 229, 255, 0.14);
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
+  }
+  .q-btn.active strong { color: var(--gold); }
+
+  /* Anti-Crash FFmpeg Export Engine Selector */
+  .eng-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .e-btn {
+    cursor: pointer;
+    padding: 8px 5px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background: var(--panel-2);
+    color: var(--soft);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .e-btn strong { font-size: 11px; color: #ffffff; }
+  .e-btn small { font-size: 9.5px; color: var(--muted); }
+  .e-btn.active {
+    border-color: var(--green);
+    background: rgba(34, 197, 94, 0.15);
+  }
+  .e-btn.active strong { color: #86efac; }
+
+  .export-bar-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .cancel-rec-btn {
+    display: none;
+    cursor: pointer;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(239, 68, 68, 0.80);
+    background: rgba(239, 68, 68, 0.24);
+    color: #fecaca;
+    font-size: 13px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .cancel-rec-btn.show { display: inline-flex; align-items: center; justify-content: center; }
+
+  /* Toggles Bar */
+  .toggles-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .chk-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: var(--soft);
+  }
+  .chk-item input { width: 16px; height: 16px; accent-color: var(--pink); }
+
+  /* Inputs */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  @media (min-width: 520px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  .fld label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #ffe88a;
+    margin-bottom: 4px;
+  }
+  .fld input {
+    width: 100%;
+    background: #080512;
+    border: 1.5px solid rgba(255, 215, 0, 0.28);
+    border-radius: 11px;
+    padding: 9px 11px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    outline: none;
+  }
+  .fld input:focus { border-color: var(--gold); }
+
+  /* Buttons */
+  .cta-main {
+    width: 100%;
+    cursor: pointer;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px solid #ffffff;
+    background: linear-gradient(135deg, #ff2e88 0%, #ff9f1c 48%, #ffd700 100%);
+    color: #1c040d;
+    font-size: 15.5px;
+    font-weight: 900;
+    box-shadow: 0 8px 28px rgba(255, 159, 28, 0.42);
+  }
+  .cta-main:disabled { opacity: 0.65; cursor: wait; }
+
+  .prog-bg {
+    width: 100%; height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    display: none;
+  }
+  .prog-bg.show { display: block; }
+  .prog-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, #ff2e88, #ffd700, #00e5ff);
+  }
+
+  .sec-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .cta-sec {
+    cursor: pointer;
+    padding: 10px 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    background: rgba(255, 215, 0, 0.08);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .status-txt {
+    min-height: 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #9effb8;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .status-txt.err { color: #fca5a5; }
+
+  .safe-bar {
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, 0.10);
+    border: 1px solid rgba(34, 197, 94, 0.28);
+    color: #bbf7d0;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .foot {
+    text-align: center;
+    padding: 6px 14px 26px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .foot strong { color: var(--gold); }
+
+  /* Full-Screen Clean Show */
+  .fs-box {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .fs-box.open { display: flex; }
+  #fsCanvas {
+    width: auto;
+    height: 100dvh;
+    max-width: 100vw;
+    aspect-ratio: 9 / 16;
+    display: block;
+  }
+  .fs-x {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    right: 14px;
+    z-index: 105;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* Result Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    background: rgba(4, 2, 10, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 410px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 16px;
+    background: #140e24;
+    border: 1.5px solid var(--gold);
+    text-align: center;
+  }
+  .modal-card h2 { font-size: 16.5px; color: var(--gold); margin-bottom: 10px; }
+  #outVid, #outImg {
+    display: block;
+    margin: 0 auto 12px;
+    max-width: 100%;
+    max-height: 52dvh;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 215, 0, 0.55);
+    background: #000;
+  }
+  .m-btns { display: flex; flex-direction: column; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="pill-top">🌌 3D Cinema Magic VFX • 4K MP4 • टाइम-वोर्टेक्स • जादुई तितलियाँ • पोर्टल</div>
+  <h1><span>2026 → 2027</span> 4K Shayari Reel Studio ✨</h1>
+  <p>अपनी फ़ोटो, मनपसंद शायरी (कहीं भी सेट करें) और MP3 या किसी भी वीडियो का ऑडियो निकालकर 1080p / 2K / 4K रील बनाएँ!</p>
+</header>
+
+<main class="wrap">
+
+  <!-- LEFT: LIVE PREVIEW STAGE -->
+  <section class="card stage-col">
+    <div class="stage-top">
+      <span class="live-lbl"><span class="dot" id="liveDot"></span> <span id="stageTitle">ऑटो रील (15.0s • 1080p)</span></span>
+      <div class="stage-btns">
+        <button type="button" class="mini-pill" id="playBtn">▶️ म्यूज़िक</button>
+        <button type="button" class="mini-pill" id="fsBtn">📺 फुल-स्क्रीन</button>
+      </div>
+    </div>
+
+    <!-- Drag Target Selector (Move Photo OR Move Shayari directly by finger!) -->
+    <div class="drag-switch">
+      <button type="button" class="ds-btn active" id="dragPhotoModeBtn">📷 उंगली से फ़ोटो खिसकाएँ</button>
+      <button type="button" class="ds-btn" id="dragShayariModeBtn">✍️ उंगली से शायरी खिसकाएँ</button>
+    </div>
+
+    <div class="canvas-box">
+      <canvas id="reelCanvas" width="540" height="960"></canvas>
+      <div class="rec-tag" id="recTag">● REC <span id="recQualTag">1080p</span> • <span id="recSec">15s</span></div>
+    </div>
+
+    <div class="tl-wrap">
+      <span id="curSecTxt">00.0s</span>
+      <input type="range" id="timeScrub" min="0" max="15" step="0.05" value="0">
+      <span id="totSecTxt">15.0s</span>
+    </div>
+
+    <div class="adjust-panel">
+      <div class="sl-row">
+        <span class="sl-lbl">फ़ोटो क्लैरिटी:</span>
+        <input type="range" id="clarityRng" min="0.55" max="1.00" step="0.02" value="0.92">
+        <span id="clarityVal" style="font-size:11px;color:var(--gold);min-width:34px;text-align:right;">92%</span>
+      </div>
+      <div class="sl-row hidden" id="zoomRow">
+        <span class="sl-lbl">फ़ोटो ज़ूम:</span>
+        <input type="range" id="zoomRng" min="0.8" max="2.5" step="0.02" value="1.05">
+        <button type="button" class="mini-pill" id="resetPosBtn" style="padding:3px 9px;">रीसेट</button>
+      </div>
+    </div>
+
+    <p class="hint-sm" id="hintTxt">ऊपर मोड चुनकर सीधे स्क्रीन पर उंगली से फ़ोटो या शायरी को कहीं भी सेट करें!</p>
+  </section>
+
+  <!-- RIGHT: FULL CREATIVE CONTROLS -->
+  <section class="card">
+    <div class="stack">
+
+      <!-- 1. Photo Upload (Preserves Full 4K Source for 2K/4K Export!) -->
+      <div>
+        <div class="lbl-hd">
+          <span>1. अपनी फ़ोटो चुनें (4K ओरिजिनल सपोर्ट)</span>
+          <small>सीधे गैलरी से</small>
+        </div>
+        <div class="up-zone">
+          <input type="file" id="photoInput" accept="image/*">
+          <div class="uz-l">
+            <div class="uz-th" id="thumbBox">📷</div>
+            <div class="uz-tx">
+              <strong id="fileLbl">यहाँ टैप करके अपनी फ़ोटो चुनें</strong>
+              <span>क्रिस्टल-क्लियर बैकग्राउंड + 2K/4K शार्प क्वालिटी</span>
+            </div>
+          </div>
+          <div class="uz-r">
+            <span class="uz-go">चुनें</span>
+            <button type="button" class="uz-del" id="clearPhotoBtn">हटाएँ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Audio OR Video File Upload (Auto-Extracts Audio from Video!) -->
+      <div>
+        <div class="lbl-hd">
+          <span>2. गाना (MP3) या वीडियो (MP4) चुनें — ऑडियो अपने-आप निकल आएगा!</span>
+          <small>ऑडियो + वीडियो दोनों</small>
+        </div>
+        <div class="up-zone music-up">
+          <input type="file" id="mediaAudioInput" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.mp4,.webm,.mov,.mkv">
+          <div class="uz-l">
+            <div class="uz-th" style="border-color:var(--cyan);background:rgba(0,229,255,0.14);">🎵</div>
+            <div class="uz-tx">
+              <strong id="mp3Lbl">MP3 ऑडियो या कोई भी वीडियो चुनें (टैप करें)</strong>
+              <span id="mp3Sub">वीडियो चुनने पर उसका ऑडियो ऑटो-एक्सट्रैक्ट होकर वीडियो की लंबाई सेट करेगा</span>
+            </div>
+          </div>
+          <div class="uz-r">
+            <button type="button" class="uz-del" id="testAudioBtn" style="border-color:rgba(34,197,94,0.7);background:rgba(34,197,94,0.28);color:#bbf7d0;">▶️ सुनें</button>
+            <span class="uz-go cyan">चुनें</span>
+            <button type="button" class="uz-del" id="clearMp3Btn">हटाएँ</button>
+          </div>
+        </div>
+
+        <div class="dur-box">
+          <div class="dur-top">
+            <span id="durSummaryTxt">⏱️ वीडियो लंबाई: 15.0 सेकंड (ड्रॉप: 7.2s पर)</span>
+            <span id="activeAudioBadge" style="font-size:10.5px;color:var(--gold);background:rgba(255,215,0,0.12);padding:2px 8px;border-radius:999px;border:1px solid rgba(255,215,0,0.32);">🥁 इन-बिल्ट म्यूज़िक</span>
+          </div>
+
+          <div class="preset-durs" id="presetDurs">
+            <button type="button" class="dp-btn" data-sec="10">10s</button>
+            <button type="button" class="dp-btn active" data-sec="15">15s</button>
+            <button type="button" class="dp-btn" data-sec="20">20s</button>
+            <button type="button" class="dp-btn" data-sec="30">30s</button>
+            <button type="button" class="dp-btn" data-sec="45">45s</button>
+            <button type="button" class="dp-btn" id="fullSongBtn" style="display:none;">🎵 पूरा ऑडियो</button>
+          </div>
+
+          <div class="trim-grid" id="trimGrid">
+            <div class="trim-item">
+              <span>शुरुआत (Start): <strong id="trimStartLbl" style="color:var(--gold);">0.0s</strong></span>
+              <input type="range" id="trimStartRng" min="0" max="15" step="0.1" value="0">
+            </div>
+            <div class="trim-item">
+              <span>अंत (End): <strong id="trimEndLbl" style="color:var(--gold);">15.0s</strong></span>
+              <input type="range" id="trimEndRng" min="1" max="15" step="0.1" value="15">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. DEDICATED SHAYARI WRITER & FULL POSITION ADJUSTMENT -->
+      <div>
+        <div class="lbl-hd">
+          <span>3. शायरी लिखें और स्क्रीन पर कहीं भी एडजस्ट करें</span>
+          <small>ड्रैग या स्लाइडर से</small>
+        </div>
+        <div class="shayari-studio">
+          <div class="chips-wrap" id="shayariChips"></div>
+          <textarea id="shayariInp" class="sh-textarea" maxlength="240" placeholder="अपनी शायरी यहाँ लिखें (नई लाइन के लिए Enter दबाएँ)..."></textarea>
+
+          <div class="sh-sliders">
+            <div class="sh-sl-item">
+              <span>ऊपर-नीचे (Y): <strong id="shYLbl" style="color:var(--gold);">66%</strong></span>
+              <input type="range" id="shYRng" min="18" max="88" step="1" value="66">
+            </div>
+            <div class="sh-sl-item">
+              <span>बाएँ-दाएँ (X): <strong id="shXLbl" style="color:var(--gold);">50%</strong></span>
+              <input type="range" id="shXRng" min="20" max="80" step="1" value="50">
+            </div>
+            <div class="sh-sl-item">
+              <span>अक्षर साइज़: <strong id="shSzLbl" style="color:var(--gold);">22px</strong></span>
+              <input type="range" id="shSzRng" min="14" max="34" step="1" value="22">
+            </div>
+          </div>
+
+          <div class="sh-style-row">
+            <div class="sh-mini-group" id="shBoxStyles">
+              <button type="button" class="sh-opt active" data-sbox="glass">ग्लास बॉक्स</button>
+              <button type="button" class="sh-opt" data-sbox="gold">गोल्ड बॉर्डर</button>
+              <button type="button" class="sh-opt" data-sbox="plain">बिना बॉक्स</button>
+            </div>
+            <div class="sh-mini-group" id="shColors">
+              <button type="button" class="sh-opt active" data-scol="#ffffff">सफ़ेद</button>
+              <button type="button" class="sh-opt" data-scol="#ffd700">गोल्ड</button>
+              <button type="button" class="sh-opt" data-scol="#ffd1e8">गुलाबी</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.5. UNIQUE IMPOSSIBLE CINEMA VFX SPARK ANIMATION SELECTOR -->
+      <div>
+        <div class="lbl-hd">
+          <span>✨ यूनिक मैजिक स्पार्क VFX चुनें (कैमरे से असंभव एनिमेशन)</span>
+          <small>4 सिनेमा VFX मोड</small>
+        </div>
+        <div class="vfx-grid" id="vfxGrid">
+          <button type="button" class="vfx-btn active" data-vfx="timevortex">
+            <strong>🌌 टाइम-वोर्टेक्स 3D</strong>
+            <small>रिवर्स ग्रैविटी + बुलेट-टाइम</small>
+          </button>
+          <button type="button" class="vfx-btn" data-vfx="portal">
+            <strong>🌀 स्पार्क पोर्टल 3D</strong>
+            <small>घूमता रिंग + हाइपरस्पेस</small>
+          </button>
+          <button type="button" class="vfx-btn" data-vfx="butterfly">
+            <strong>🦋 जादुई तितलियाँ</strong>
+            <small>चमकती तितली + 3D रिबन</small>
+          </button>
+          <button type="button" class="vfx-btn" data-vfx="classic">
+            <strong>🎆 रॉयल आतिशबाज़ी</strong>
+            <small>सिल्क 3D + लेंस फ्लेयर</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Photo Frame Layout & Top Texts -->
+      <div>
+        <div class="lbl-hd">
+          <span>4. फ़ोटो लेआउट और 2027 टेक्स्ट</span>
+          <small>3 प्रीमियम स्टाइल</small>
+        </div>
+        <div class="mode-grid" id="modeGrid" style="margin-bottom:9px;">
+          <button type="button" class="m-btn active" data-m="fullclear">
+            <strong>✨ क्लियर फ़ुल-स्क्रीन</strong>
+            <small>साफ़ फ़ोटो + हाई आतिशबाज़ी</small>
+          </button>
+          <button type="button" class="m-btn" data-m="glasscard">
+            <strong>💎 3D ग्लो पोर्ट्रेट</strong>
+            <small>ऊपर आसमान + नीचे फ़ोटो</small>
+          </button>
+          <button type="button" class="m-btn" data-m="royalhalo">
+            <strong>👑 रॉयल सर्कल</strong>
+            <small>घूमता एस्ट्रोलेब + गोल्ड रिंग</small>
+          </button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="fld">
+            <label for="subLineInp">2027 के नीचे की लाइन</label>
+            <input type="text" id="subLineInp" maxlength="32" value="A New Beginning ✨">
+          </div>
+          <div class="fld">
+            <label for="nameLineInp">आपका नाम (वैकल्पिक)</label>
+            <input type="text" id="nameLineInp" maxlength="30" placeholder="उदा. Vijay Verma">
+          </div>
+        </div>
+
+        <div class="fld">
+          <label for="wishLineInp">टाइप होने वाली विश लाइन (वैकल्पिक)</label>
+          <input type="text" id="wishLineInp" maxlength="54" value="wishing you Happy new year 😘✨">
+        </div>
+      </div>
+
+      <!-- 5. HD / 2K / 4K EXPORT QUALITY SELECTOR -->
+      <div>
+        <div class="lbl-hd">
+          <span>5. डाउनलोड क्वालिटी चुनें (HD • 2K • 4K)</span>
+          <small>वीडियो और फ़ोटो दोनों के लिए</small>
+        </div>
+        <div class="qual-grid" id="qualGrid">
+          <button type="button" class="q-btn" data-q="720p">
+            <strong>720p HD</strong>
+            <small>720×1280 • 30fps</small>
+          </button>
+          <button type="button" class="q-btn active" data-q="1080p">
+            <strong>1080p FHD</strong>
+            <small>1080×1920 • 30fps</small>
+          </button>
+          <button type="button" class="q-btn" data-q="2k">
+            <strong>2K QHD</strong>
+            <small>1440×2560 • 24fps</small>
+          </button>
+          <button type="button" class="q-btn" data-q="4k">
+            <strong>4K UHD</strong>
+            <small>2160×3840 • 24fps</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6. Anti-Crash FFmpeg Export Engine Selector -->
+      <div>
+        <div class="lbl-hd">
+          <span>6. सेव करने का इंजन (Anti-Crash FFmpeg MP4)</span>
+          <small>जीरो-क्रैश रेंडरिंग</small>
+        </div>
+        <div class="eng-grid" id="engGrid">
+          <button type="button" class="e-btn active" data-eng="auto">
+            <strong>⚡ स्मार्ट FFmpeg MP4</strong>
+            <small>GPU + FFmpeg (सबसे तेज़)</small>
+          </button>
+          <button type="button" class="e-btn" data-eng="ffmpeg_batch">
+            <strong>🎞️ FFmpeg सेफ़ बैच</strong>
+            <small>लो-RAM (क्रैश प्रूफ़)</small>
+          </button>
+          <button type="button" class="e-btn" data-eng="live">
+            <strong>📹 लाइव (ऑफ़लाइन)</strong>
+            <small>बिना इंटरनेट बैकअप</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 7. Effect Toggles -->
+      <div class="toggles-bar">
+        <label class="chk-item">
+          <input type="checkbox" id="fadeChk" checked>
+          <span>🎬 फेड-इन व फेड-आउट</span>
+        </label>
+        <label class="chk-item">
+          <input type="checkbox" id="ultraFwChk" checked>
+          <span>🎆 अल्ट्रा हाई आतिशबाज़ी</span>
+        </label>
+        <label class="chk-item">
+          <input type="checkbox" id="beatBarChk" checked>
+          <span>🎵 बीट वेव</span>
+        </label>
+      </div>
+
+      <!-- 8. Main Export Buttons + Cancel -->
+      <div class="export-bar-row">
+        <button type="button" class="cta-main" id="exportVidBtn">🎬 1080p FHD MP4 बनाएँ (15.0s • FFmpeg)</button>
+        <button type="button" class="cancel-rec-btn" id="cancelExportBtn">⏹️ रोकें</button>
+      </div>
+
+      <div class="prog-bg" id="progBg"><div class="prog-fill" id="progFill"></div></div>
+
+      <div class="sec-row">
+        <button type="button" class="cta-sec" id="savePngBtn">🖼️ 1080p फ़ोटो सेव</button>
+        <button type="button" class="cta-sec" id="saveWavBtn">🎵 ऑडियो (WAV)</button>
+        <button type="button" class="cta-sec" id="fsBtn2">📺 फुल-स्क्रीन शो</button>
+      </div>
+
+      <div class="status-txt" id="statusTxt">तैयार है! फ़ोटो, शायरी और MP3/वीडियो चुनें — फिर HD, 2K या 4K में डाउनलोड करें।</div>
+
+      <div class="safe-bar">
+        🔒 100% प्राइवेट • FFmpeg एंटी-क्रैश MP4 (H.264 + AAC) — पहली बार FFmpeg इंजन (~31MB) लोड होता है, फिर हर बार 1080p/2K/4K तुरंत और बिना क्रैश बनता है।
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  स्नेह एवं रचनात्मकता के साथ • <strong>Vijay Verma</strong>
+</footer>
+
+<!-- Hidden Media Element for Fallback Video Audio Extraction -->
+<video id="extractVideo" playsinline webkit-playsinline preload="auto" style="position:fixed;top:0;left:0;width:2px;height:2px;opacity:0.001;pointer-events:none;z-index:-1;"></video>
+
+<!-- FULL-SCREEN CLEAN SHOW -->
+<div class="fs-box" id="fsBox">
+  <canvas id="fsCanvas" width="540" height="960"></canvas>
+  <button type="button" class="fs-x" id="fsCloseBtn">✕ बंद करें</button>
+</div>
+
+<!-- DOWNLOAD & SHARE MODAL -->
+<div class="modal" id="outModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h2 id="modalHead">🎉 आपकी रील तैयार है!</h2>
+    <div id="outDurMeta" style="font-size:12px;font-weight:800;color:#86efac;margin:-4px 0 9px;display:none;"></div>
+    <video id="outVid" controls playsinline loop style="display:none;"></video>
+    <img id="outImg" alt="Exported Poster" style="display:none;">
+    <div class="m-btns">
+      <a class="cta-main" id="dlLink" href="#" download="new_year_2027_reel.mp4">⬇️ अभी डाउनलोड करें</a>
+      <button type="button" class="cta-sec" id="shareBtn" style="padding:11px;">📲 WhatsApp / Instagram पर शेयर करें</button>
+      <button type="button" class="cta-sec" id="closeModalBtn" style="border-color:rgba(255,255,255,0.22);background:rgba(255,255,255,0.06);">बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // =========================================================================
+  // 1) QUALITY PRESETS (720p, 1080p FHD, 2K QHD, 4K UHD) & SHAYARI PRESETS
+  // =========================================================================
+  const QUALITIES = {
+    '720p':  { w: 720,  h: 1280, fps: 30, bps: 8000000,  crf: 17, jpgQ: 0.93, batchF: 60, label: '720p HD',   codecs: ['avc1.42E028', 'avc1.420028', 'avc1.4d0028', 'avc1.640028'] },
+    '1080p': { w: 1080, h: 1920, fps: 30, bps: 14000000, crf: 16, jpgQ: 0.93, batchF: 48, label: '1080p FHD', codecs: ['avc1.42E02a', 'avc1.42002a', 'avc1.4d002a', 'avc1.64002a'] },
+    '2k':    { w: 1440, h: 2560, fps: 24, bps: 22000000, crf: 16, jpgQ: 0.91, batchF: 30, label: '2K QHD',    codecs: ['avc1.42E032', 'avc1.420032', 'avc1.4d0032', 'avc1.640032'] },
+    '4k':    { w: 2160, h: 3840, fps: 24, bps: 35000000, crf: 17, jpgQ: 0.89, batchF: 20, label: '4K UHD',    codecs: ['avc1.42E033', 'avc1.420033', 'avc1.4d0033', 'avc1.640033'] }
+  };
+
+  const SHAYARI_PRESETS = [
+    { tag: 'नया साल ✨', text: 'नया सवेरा नई किरण के साथ आया है,\nनया साल 2027 खुशियों की सौगात लाया है। ✨' },
+    { tag: 'दोस्ती ❤️', text: 'साल बदलते हैं, वक़्त गुज़र जाता है,\nपर सच्चे दोस्तों का साथ हमेशा दिल में रह जाता है। ❤️' },
+    { tag: 'सफ़र और सपने 🌟', text: 'बीता साल बहुत कुछ सिखा गया,\nअब 2027 में शांत रहकर बड़ा कमाल करना है। 🔥' },
+    { tag: 'सुकून 🌙', text: 'ज़्यादा कुछ नहीं चाहिए नए साल से,\nबस अपनों की मुस्कान और दिल में सुकून रहे। ✨' },
+    { tag: 'खाली करें', text: '' }
+  ];
+
+  // =========================================================================
+  // 2) APP STATE
+  // =========================================================================
+  let qualityKey = '1080p';
+  let totalDur = 15.0;
+  let dropSec = 7.2;
+  let trimStart = 0.0;
+  let trimEnd = 15.0;
+  let fullSongDur = 15.0;
+
+  let mode = 'fullclear';      // 'fullclear' | 'glasscard' | 'royalhalo'
+  let sparkVfxMode = 'timevortex'; // 'timevortex' | 'portal' | 'butterfly' | 'classic'
+  let dragTarget = 'photo';    // 'photo' | 'shayari'
+  let photoClarity = 0.92;
+  let enableFades = true;
+  let ultraFireworks = true;
+  let showBeatWave = true;
+
+  // Shayari Position & Styling
+  let shayariX = 0.50;         // 0.20 .. 0.80 (normalized)
+  let shayariY = 0.66;         // 0.18 .. 0.88 (normalized)
+  let shayariSize = 22;        // Base px at 540w (scales 2x at 1080p, 4x at 4K!)
+  let shayariBoxStyle = 'glass'; // 'glass' | 'gold' | 'plain'
+  let shayariColor = '#ffffff';
+
+  // Dual-Resolution Photo Cache: fast 960px for 30fps preview + full 4K (up to 3840px) for 2K/4K export!
+  let previewPhotoCvs = null;
+  let highResPhotoCvs = null;
+  let zoom = 1.05;
+  let offX = 0;
+  let offY = 0;
+  let dragging = false;
+  let dragX = 0, dragY = 0;
+
+  let playTime = 0;
+  let lastTickTs = 0;
+  let recStartPerf = 0;
+  let exportEngine = 'auto';      // 'auto' | 'ffmpeg_batch' | 'live'
+  let isPlayingAudio = false;
+  let isRecording = false;
+  let isOfflineExporting = false; // Pauses live preview loop during FFmpeg/WebCodecs export!
+  let cancelExportFlag = false;
+  let selectedMediaFile = null;   // Preserves original MP3/MP4 File for FFmpeg direct audio extraction!
+  let isFullScreen = false;
+  let userScrubbing = false;
+
+  // Active Export Offscreen Canvas (only used during recording for crisp 1080p/2K/4K!)
+  let exportCvs = null;
+  let exportCtx = null;
+
+  let latestBlob = null;
+  let latestUrl = '';
+  let latestName = 'reel_2027.png';
+  let latestMime = 'image/png';
+
+  const canvas = document.getElementById('reelCanvas');
+  const ctx = canvas.getContext('2d');
+  const fsCanvas = document.getElementById('fsCanvas');
+  const fsCtx = fsCanvas.getContext('2d');
+  const extractVideo = document.getElementById('extractVideo');
+  const W = 540, H = 960;
+
+  // DOM Elements
+  const liveDot = document.getElementById('liveDot');
+  const stageTitle = document.getElementById('stageTitle');
+  const playBtn = document.getElementById('playBtn');
+  const fsBtn = document.getElementById('fsBtn');
+  const fsBtn2 = document.getElementById('fsBtn2');
+  const fsBox = document.getElementById('fsBox');
+  const fsCloseBtn = document.getElementById('fsCloseBtn');
+  const dragPhotoModeBtn = document.getElementById('dragPhotoModeBtn');
+  const dragShayariModeBtn = document.getElementById('dragShayariModeBtn');
+  const recTag = document.getElementById('recTag');
+  const recQualTag = document.getElementById('recQualTag');
+  const recSec = document.getElementById('recSec');
+  const curSecTxt = document.getElementById('curSecTxt');
+  const totSecTxt = document.getElementById('totSecTxt');
+  const timeScrub = document.getElementById('timeScrub');
+
+  const clarityRng = document.getElementById('clarityRng');
+  const clarityVal = document.getElementById('clarityVal');
+  const zoomRow = document.getElementById('zoomRow');
+  const zoomRng = document.getElementById('zoomRng');
+  const resetPosBtn = document.getElementById('resetPosBtn');
+  const hintTxt = document.getElementById('hintTxt');
+
+  const photoInput = document.getElementById('photoInput');
+  const thumbBox = document.getElementById('thumbBox');
+  const fileLbl = document.getElementById('fileLbl');
+  const clearPhotoBtn = document.getElementById('clearPhotoBtn');
+
+  const mediaAudioInput = document.getElementById('mediaAudioInput');
+  const mp3Lbl = document.getElementById('mp3Lbl');
+  const mp3Sub = document.getElementById('mp3Sub');
+  const clearMp3Btn = document.getElementById('clearMp3Btn');
+  const testAudioBtn = document.getElementById('testAudioBtn');
+  const activeAudioBadge = document.getElementById('activeAudioBadge');
+  const durSummaryTxt = document.getElementById('durSummaryTxt');
+  const fullSongBtn = document.getElementById('fullSongBtn');
+  const trimGrid = document.getElementById('trimGrid');
+  const trimStartRng = document.getElementById('trimStartRng');
+  const trimEndRng = document.getElementById('trimEndRng');
+  const trimStartLbl = document.getElementById('trimStartLbl');
+  const trimEndLbl = document.getElementById('trimEndLbl');
+
+  const shayariChips = document.getElementById('shayariChips');
+  const shayariInp = document.getElementById('shayariInp');
+  const shYRng = document.getElementById('shYRng');
+  const shXRng = document.getElementById('shXRng');
+  const shSzRng = document.getElementById('shSzRng');
+  const shYLbl = document.getElementById('shYLbl');
+  const shXLbl = document.getElementById('shXLbl');
+  const shSzLbl = document.getElementById('shSzLbl');
+
+  const subLineInp = document.getElementById('subLineInp');
+  const nameLineInp = document.getElementById('nameLineInp');
+  const wishLineInp = document.getElementById('wishLineInp');
+  const fadeChk = document.getElementById('fadeChk');
+  const ultraFwChk = document.getElementById('ultraFwChk');
+  const beatBarChk = document.getElementById('beatBarChk');
+
+  const exportVidBtn = document.getElementById('exportVidBtn');
+  const cancelExportBtn = document.getElementById('cancelExportBtn');
+  const progBg = document.getElementById('progBg');
+  const progFill = document.getElementById('progFill');
+  const savePngBtn = document.getElementById('savePngBtn');
+  const saveWavBtn = document.getElementById('saveWavBtn');
+  const statusTxt = document.getElementById('statusTxt');
+
+  const outModal = document.getElementById('outModal');
+  const modalHead = document.getElementById('modalHead');
+  const outDurMeta = document.getElementById('outDurMeta');
+  const outVid = document.getElementById('outVid');
+  const outImg = document.getElementById('outImg');
+  const dlLink = document.getElementById('dlLink');
+  const shareBtn = document.getElementById('shareBtn');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+
+  function setStatus(t, isErr) {
+    statusTxt.textContent = t;
+    statusTxt.classList.toggle('err', !!isErr);
+  }
+
+  function seededRand(seed) {
+    const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+    return x - Math.floor(x);
+  }
+
+  function refreshLabels() {
+    const q = QUALITIES[qualityKey];
+    stageTitle.textContent = 'ऑटो रील (' + totalDur.toFixed(1) + 's • ' + q.label + ')';
+    durSummaryTxt.textContent = '⏱️ वीडियो लंबाई: ' + totalDur.toFixed(1) + ' सेकंड (ड्रॉप: ' + dropSec.toFixed(1) + 's पर)';
+    exportVidBtn.textContent = '🎬 ' + q.label + (exportEngine === 'live' ? ' रील बनाएँ (' : ' MP4 बनाएँ (') + totalDur.toFixed(1) + 's)';
+    savePngBtn.textContent = '🖼️ ' + q.label + ' फ़ोटो सेव';
+    recQualTag.textContent = q.label;
+  }
+
+  // =========================================================================
+  // 3) PROCEDURAL ULTRA-HIGH FIREWORKS CHOREOGRAPHY (Scales to ANY duration!)
+  // =========================================================================
+  let burstEvents = [];
+  let cometStreaks = [];
+  let shootingStars = [];
+
+  function rebuildChoreography() {
+    burstEvents = [];
+    cometStreaks = [];
+    shootingStars = [];
+
+    dropSec = Math.min(totalDur * 0.48, 9.5);
+    if (totalDur >= 6.0) dropSec = Math.max(2.8, dropSec);
+    else dropSec = totalDur * 0.48;
+
+    // Cinematic DSLR-realistic firework palettes: [coreWarm, mainColor, emberTail, bloomRgba]
+    const palettes = [
+      ['#fff9e6', '#ffd260', '#e07a18', 'rgba(255, 200, 90,'],
+      ['#fff7eb', '#ffae42', '#d94816', 'rgba(255, 155, 65,'],
+      ['#fff0f6', '#ff639b', '#c9185a', 'rgba(255, 95, 155,'],
+      ['#fff5e4', '#ffdf85', '#c96f14', 'rgba(255, 215, 120,'],
+      ['#f0fdff', '#7ce8ff', '#1b85c9', 'rgba(110, 225, 255,'],
+      ['#fff2f0', '#ff6b6b', '#b81d2c', 'rgba(255, 100, 105,']
+    ];
+    const preTypes = ['willow', 'chrysanthemum', 'double_ring', 'willow'];
+    const postTypes = ['giant_palm', 'willow', 'chrysanthemum', 'heart', 'double_ring', 'giant_palm'];
+
+    function addShellWithRocket(t0, x, y, type, pal, r, count, withRocket) {
+      burstEvents.push({
+        t0, x, y, type,
+        core: pal[0], col: pal[1], tail: pal[2], bloom: pal[3],
+        r, count,
+        life: (type === 'giant_palm' || type === 'willow') ? 2.9 : 2.3
+      });
+      if (withRocket) {
+        const rDur = 0.85 + seededRand(Math.floor(t0 * 37 + x * 91)) * 0.35;
+        const launchX = Math.max(0.10, Math.min(0.90, x + (seededRand(Math.floor(t0 * 53)) - 0.5) * 0.14));
+        cometStreaks.push({
+          t0: Math.max(0, t0 - rDur),
+          dur: rDur,
+          x0: launchX,
+          x1: x,
+          y1: y,
+          col: pal[1],
+          tail: pal[2],
+          wiggle: (seededRand(Math.floor(t0 * 71)) - 0.5) * 0.028
+        });
+      }
+    }
+
+    // Phase 1: Smooth Realistic Buildup Shells
+    const preStep = ultraFireworks ? 0.58 : 0.88;
+    let idx = 1;
+    for (let t0 = 0.45; t0 < dropSec - 0.55; t0 += preStep) {
+      const pal = palettes[Math.floor(seededRand(idx * 13) * palettes.length)];
+      const bx = 0.16 + seededRand(idx * 29) * 0.68;
+      const by = 0.14 + seededRand(idx * 43) * 0.36;
+      const tp = preTypes[idx % preTypes.length];
+      addShellWithRocket(t0, bx, by, tp, pal, 0.25 + seededRand(idx * 59) * 0.13, ultraFireworks ? 44 : 32, idx % 2 === 1);
+      idx++;
+    }
+
+    // Phase 2: GRAND 2027 DROP SALVO (Synchronized Hero Rocket -> Giant Brocade Gold Palm + Flanking Willows!)
+    addShellWithRocket(dropSec,        0.50, 0.30, 'giant_palm', palettes[0], 0.54, ultraFireworks ? 64 : 46, true);
+    addShellWithRocket(dropSec + 0.24, 0.22, 0.36, 'willow',     palettes[1], 0.36, ultraFireworks ? 46 : 34, true);
+    addShellWithRocket(dropSec + 0.34, 0.78, 0.35, 'heart',      palettes[2], 0.34, ultraFireworks ? 44 : 34, false);
+
+    // Phase 3: Continuous Silky Finale Fireworks (dropSec -> totalDur)
+    const postStep = ultraFireworks ? 0.46 : 0.74;
+    for (let t0 = dropSec + 0.78; t0 < totalDur - 0.5; t0 += postStep) {
+      const pal = palettes[Math.floor(seededRand(idx * 17) * palettes.length)];
+      const tp = postTypes[idx % postTypes.length];
+      const isGiant = tp === 'giant_palm';
+      const bx = 0.14 + seededRand(idx * 31) * 0.72;
+      const by = 0.12 + seededRand(idx * 47) * 0.38;
+      addShellWithRocket(
+        t0, bx, by, tp,
+        isGiant ? palettes[idx % 2 === 0 ? 0 : 3] : pal,
+        isGiant ? (0.42 + seededRand(idx * 61) * 0.16) : (0.27 + seededRand(idx * 61) * 0.14),
+        isGiant ? (ultraFireworks ? 58 : 42) : (ultraFireworks ? 44 : 32),
+        idx % 2 === 0
+      );
+      idx++;
+    }
+
+    // Gentle High-Altitude Shooting Stars
+    for (let s = 1.4; s < totalDur - 1.2; s += 3.6) {
+      const k = Math.floor(s * 10);
+      const fromL = seededRand(k + 5) < 0.55;
+      shootingStars.push({
+        t0: s,
+        dur: 0.95,
+        x0: fromL ? 0.08 + seededRand(k + 11) * 0.32 : 0.62 + seededRand(k + 11) * 0.30,
+        y0: 0.06 + seededRand(k + 17) * 0.20,
+        dx: fromL ? 0.44 : -0.44,
+        dy: 0.15 + seededRand(k + 23) * 0.09
+      });
+    }
+  }
+
+  function fmtClock(sec) {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function applyDuration(newSec) {
+    // Keep exact selected audio duration (0.01s precision, supports 1s up to 5 min!)
+    totalDur = Math.max(1.0, Math.min(300.0, Math.round((Number(newSec) || 15.0) * 100) / 100));
+    rebuildChoreography();
+    timeScrub.max = totalDur.toFixed(2);
+    totSecTxt.textContent = totalDur.toFixed(1) + 's';
+    refreshLabels();
+    if (playTime > totalDur) playTime = 0;
+  }
+
+  // =========================================================================
+  // 4) PHOTO UPLOAD (Dual Cache: 960px Preview + 3840px True 4K Master!)
+  // =========================================================================
+  photoInput.addEventListener('change', function () {
+    const f = this.files && this.files[0];
+    if (!f) return;
+    setStatus('🖼️ फ़ोटो 4K क्वालिटी में लोड हो रही है...');
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const im = new Image();
+      im.onload = function () {
+        // 1. High-Res Master (up to 3840px for genuine 2K/4K export!)
+        const scHi = Math.min(1, 3840 / Math.max(im.width, im.height));
+        const hiW = Math.max(1, Math.round(im.width * scHi));
+        const hiH = Math.max(1, Math.round(im.height * scHi));
+        const hc = document.createElement('canvas');
+        hc.width = hiW; hc.height = hiH;
+        hc.getContext('2d').drawImage(im, 0, 0, hiW, hiH);
+        highResPhotoCvs = hc;
+
+        // 2. Fast Preview Copy (max 960px so 30fps live preview stays butter-smooth!)
+        const scPr = Math.min(1, 960 / Math.max(im.width, im.height));
+        const prW = Math.max(1, Math.round(im.width * scPr));
+        const prH = Math.max(1, Math.round(im.height * scPr));
+        const pc = document.createElement('canvas');
+        pc.width = prW; pc.height = prH;
+        pc.getContext('2d').drawImage(im, 0, 0, prW, prH);
+        previewPhotoCvs = pc;
+
+        zoom = 1.05; offX = 0; offY = 0;
+        zoomRng.value = '1.05';
+        thumbBox.innerHTML = '';
+        const ti = document.createElement('img');
+        ti.src = ev.target.result;
+        thumbBox.appendChild(ti);
+        fileLbl.textContent = f.name + ' (' + im.width + '×' + im.height + ')';
+        clearPhotoBtn.classList.add('show');
+        zoomRow.classList.remove('hidden');
+        setStatus('✅ फ़ोटो ओरिजिनल हाई-क्वालिटी में लग गई!');
+      };
+      im.onerror = function () { setStatus('⚠️ कृपया JPG या PNG फ़ोटो चुनें।', true); };
+      im.src = ev.target.result;
+    };
+    reader.readAsDataURL(f);
+  });
+
+  clearPhotoBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    previewPhotoCvs = null; highResPhotoCvs = null;
+    photoInput.value = '';
+    zoom = 1.05; offX = 0; offY = 0;
+    thumbBox.textContent = '📷';
+    fileLbl.textContent = 'यहाँ टैप करके अपनी फ़ोटो चुनें';
+    clearPhotoBtn.classList.remove('show');
+    zoomRow.classList.add('hidden');
+  });
+
+  // Drag Target Switcher (Photo vs Shayari!)
+  function setDragTarget(t) {
+    dragTarget = t;
+    dragPhotoModeBtn.classList.toggle('active', t === 'photo');
+    dragShayariModeBtn.classList.toggle('active', t === 'shayari');
+    hintTxt.textContent = t === 'shayari'
+      ? '✍️ अब स्क्रीन पर उंगली से शायरी को पकड़कर कहीं भी ले जाएँ!'
+      : '📷 अब स्क्रीन पर उंगली से फ़ोटो को ऊपर-नीचे/दाएँ-बाएँ सेट करें!';
+  }
+  dragPhotoModeBtn.addEventListener('click', () => setDragTarget('photo'));
+  dragShayariModeBtn.addEventListener('click', () => setDragTarget('shayari'));
+
+  canvas.addEventListener('pointerdown', function (e) {
+    if (dragTarget === 'photo' && !previewPhotoCvs) return;
+    if (dragTarget === 'shayari' && !shayariInp.value.trim()) return;
+    dragging = true; dragX = e.clientX; dragY = e.clientY;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    const r = canvas.getBoundingClientRect();
+    const dx = e.clientX - dragX;
+    const dy = e.clientY - dragY;
+    dragX = e.clientX; dragY = e.clientY;
+
+    if (dragTarget === 'shayari') {
+      shayariX = Math.max(0.18, Math.min(0.82, shayariX + dx / Math.max(1, r.width)));
+      shayariY = Math.max(0.14, Math.min(0.89, shayariY + dy / Math.max(1, r.height)));
+      shXRng.value = Math.round(shayariX * 100);
+      shYRng.value = Math.round(shayariY * 100);
+      shXLbl.textContent = Math.round(shayariX * 100) + '%';
+      shYLbl.textContent = Math.round(shayariY * 100) + '%';
+    } else if (previewPhotoCvs) {
+      const k = W / Math.max(1, r.width);
+      offX += dx * k;
+      offY += dy * k;
+    }
+  });
+  canvas.addEventListener('pointerup', function () { dragging = false; });
+  canvas.addEventListener('pointercancel', function () { dragging = false; });
+
+  clarityRng.addEventListener('input', function () {
+    photoClarity = parseFloat(this.value) || 0.92;
+    clarityVal.textContent = Math.round(photoClarity * 100) + '%';
+  });
+  zoomRng.addEventListener('input', function () { zoom = parseFloat(this.value) || 1.05; });
+  resetPosBtn.addEventListener('click', function () { zoom = 1.05; offX = 0; offY = 0; zoomRng.value = '1.05'; });
+
+  // =========================================================================
+  // 5) AUDIO + VIDEO-AUDIO-EXTRACTOR ENGINE (Supports MP3 + MP4/WebM/MOV!)
+  // =========================================================================
+  let ac = null;
+  let gainNode = null;
+  let analyser = null;
+  let freqData = null;
+  let streamDest = null;
+  let curSrc = null;
+
+  // Audio source mode: 'builtin' | 'buffer' (decoded MP3 or decoded MP4 audio!) | 'videoEl' (fallback live extraction)
+  let audioSourceMode = 'builtin';
+  let customAudioBuf = null;
+  let builtInTrackBuf = null;
+  let videoExtractUrl = '';
+  let videoElConnected = false;
+
+  function initAudioNodesOnly() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!ac) {
+      ac = new AC();
+      gainNode = ac.createGain();
+      gainNode.gain.value = 0.90;
+      analyser = ac.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.78;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+
+      gainNode.connect(analyser);
+      analyser.connect(ac.destination);
+      if (typeof ac.createMediaStreamDestination === 'function') {
+        streamDest = ac.createMediaStreamDestination();
+        gainNode.connect(streamDest);
+      }
+    }
+    return ac;
+  }
+
+  async function ensureAudio(shouldResume) {
+    const audio = initAudioNodesOnly();
+    if (!audio) return null;
+    if (shouldResume !== false && audio.state === 'suspended') {
+      try {
+        await Promise.race([
+          audio.resume(),
+          new Promise(r => setTimeout(r, 600))
+        ]);
+      } catch (e) {}
+    }
+    return audio;
+  }
+
+  function connectExtractVideoOnce() {
+    if (videoElConnected || !ac || !gainNode) return;
+    try {
+      const vNode = ac.createMediaElementSource(extractVideo);
+      vNode.connect(gainNode);
+      videoElConnected = true;
+    } catch (e) {}
+  }
+
+  function buildFestiveLoopBuffer() {
+    if (builtInTrackBuf) return builtInTrackBuf;
+    const sr = 16000, sec = 16, len = sr * sec;
+    const buf = ac.createBuffer(2, len, sr);
+    const L = buf.getChannelData(0), R = buf.getChannelData(1);
+
+    const N = {
+      D2:73.42, F2:87.31, G2:98.00, A2:110.00, Bb2:116.54, C3:130.81,
+      D3:146.83, E3:164.81, F3:174.61, G3:196.00, A3:220.00, Bb3:233.08, C4:261.63,
+      D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, Bb4:466.16, C5:523.25, D5:587.33, E5:659.25, F5:698.46
+    };
+
+    function dhol(s, amp) {
+      const i0 = Math.floor(s * sr), n = Math.floor(0.22 * sr);
+      for (let i = 0; i < n && i0 + i < len; i++) {
+        const t = i / sr;
+        const v = Math.sin(2 * Math.PI * (50 + 102 * Math.exp(-t * 22)) * t) * Math.exp(-t * 11) * amp;
+        L[i0 + i] += v; R[i0 + i] += v;
+      }
+    }
+    function tap(s, amp, pan) {
+      const i0 = Math.floor(s * sr), n = Math.floor(0.08 * sr);
+      for (let i = 0; i < n && i0 + i < len; i++) {
+        const t = i / sr;
+        const v = ((Math.random() * 2 - 1) * 0.65 + Math.sin(2 * Math.PI * 520 * t) * 0.35) * Math.exp(-t * 32) * amp;
+        L[i0 + i] += v * (1 - pan * 0.3); R[i0 + i] += v * (1 + pan * 0.3);
+      }
+    }
+    function boom(s, amp) {
+      const i0 = Math.floor(s * sr), n = Math.floor(0.55 * sr);
+      for (let i = 0; i < n && i0 + i < len; i++) {
+        const t = i / sr;
+        const v = ((Math.random() * 2 - 1) * Math.exp(-t * 6.5) * 0.50 + Math.sin(2 * Math.PI * (72 * Math.exp(-t * 3.5) + 32) * t) * Math.exp(-t * 5) * 0.65) * amp;
+        L[i0 + i] += v; R[i0 + i] += v;
+      }
+    }
+    function lead(f1, f2, s, d, amp) {
+      const i0 = Math.floor(s * sr), n = Math.floor(d * sr);
+      let ph = 0;
+      for (let i = 0; i < n && i0 + i < len; i++) {
+        const t = i / sr;
+        const f = f1 + (f2 - f1) * Math.min(1, t / 0.055);
+        ph += (2 * Math.PI * f * (1 + 0.0045 * Math.sin(2 * Math.PI * 5.4 * t))) / sr;
+        const env = Math.min(1, i / (sr * 0.04)) * Math.min(1, (n - i) / (sr * 0.14));
+        const v = (Math.sin(ph) * 0.65 + Math.sin(ph * 2) * 0.23 + Math.sin(ph * 3) * 0.12) * env * amp;
+        L[i0 + i] += v; R[i0 + i] += v;
+      }
+    }
+    function pad(f, s, d, amp) {
+      const i0 = Math.floor(s * sr), n = Math.floor(d * sr);
+      const w = 2 * Math.PI * f / sr;
+      for (let i = 0; i < n && i0 + i < len; i++) {
+        const env = Math.min(1, i / (sr * 0.3)) * Math.min(1, (n - i) / (sr * 0.35));
+        const v = (Math.sin(w * i) * 0.72 + Math.sin(w * 1.003 * i) * 0.28) * env * amp;
+        L[i0 + i] += v; R[i0 + i] += v;
+      }
+    }
+
+    for (let st = 0; st < 32; st++) {
+      const t = st * 0.5;
+      dhol(t, st >= 16 ? 0.44 : 0.34);
+      tap(t + 0.25, st >= 16 ? 0.18 : 0.14, st % 2 ? 0.5 : -0.5);
+      if (st % 2 === 1) dhol(t + 0.375, 0.24);
+    }
+    boom(0.0, 0.32); boom(8.0, 0.50); boom(12.0, 0.36);
+
+    [
+      [0,4,N.D2,N.F3,N.A3],[4,4,N.Bb2,N.D3,N.F3],[8,4,N.C3,N.E3,N.G3],[12,4,N.D2,N.F3,N.A3]
+    ].forEach(([s,d,a,b,c]) => { pad(a,s,d,0.18); pad(b,s,d,0.10); pad(c,s,d,0.10); });
+
+    [
+      [N.A4,N.A4,0.5,0.45],[N.Bb4,N.A4,1.0,0.45],[N.G4,N.F4,1.5,0.5],
+      [N.A4,N.C5,2.5,0.5],[N.D5,N.C5,3.0,0.5],[N.A4,N.A4,3.5,0.6],
+      [N.F4,N.G4,4.5,0.45],[N.A4,N.Bb4,5.0,0.5],[N.A4,N.G4,5.5,0.5],[N.A4,N.C5,6.5,0.6],
+      [N.D5,N.D5,8.0,0.45],[N.E5,N.F5,8.5,0.45],[N.E5,N.D5,9.0,0.45],[N.C5,N.D5,9.5,0.5],
+      [N.Bb4,N.D5,10.0,0.5],[N.C5,N.Bb4,10.5,0.45],[N.A4,N.A4,11.0,0.5],
+      [N.G4,N.A4,11.5,0.45],[N.C5,N.E5,12.0,0.5],[N.D5,N.C5,12.5,0.45],
+      [N.D5,N.F5,13.5,0.65],[N.E5,N.D5,14.3,0.75],[N.C5,N.D5,15.2,0.7]
+    ].forEach(([f1,f2,s,d]) => lead(f1, f2, s, d, s >= 8 ? 0.27 : 0.18));
+
+    const d1 = Math.floor(0.25 * sr);
+    for (let i = d1; i < len; i++) { L[i] += R[i - d1] * 0.18; R[i] += L[i - d1] * 0.18; }
+    const edge = Math.floor(0.08 * sr);
+    for (let i = 0; i < edge; i++) {
+      const k = i / edge;
+      L[i] *= k; R[i] *= k; L[len - 1 - i] *= k; R[len - 1 - i] *= k;
+    }
+    let pk = 0.001;
+    for (let i = 0; i < len; i++) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
+    const norm = 0.86 / pk;
+    for (let i = 0; i < len; i++) { L[i] *= norm; R[i] *= norm; }
+
+    builtInTrackBuf = buf;
+    return buf;
+  }
+
+  function audioBufToWav(buf, startSec, durLimitSec, loopIfShort) {
+    const ch = Math.min(2, buf.numberOfChannels);
+    const sr = buf.sampleRate;
+    const iStart = Math.max(0, Math.floor((startSec || 0) * sr));
+    const reqSamples = Math.max(1, Math.floor((durLimitSec || buf.duration) * sr));
+    const totalSamples = loopIfShort ? reqSamples : Math.min(Math.max(1, buf.length - iStart), reqSamples);
+    const align = ch * 2, bytes = totalSamples * align;
+    const ab = new ArrayBuffer(44 + bytes), dv = new DataView(ab);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+    w(0,'RIFF'); dv.setUint32(4, 36 + bytes, true); w(8,'WAVE'); w(12,'fmt ');
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, ch, true);
+    dv.setUint32(24, sr, true); dv.setUint32(28, sr * align, true);
+    dv.setUint16(32, align, true); dv.setUint16(34, 16, true);
+    w(36,'data'); dv.setUint32(40, bytes, true);
+
+    const c0 = buf.getChannelData(0), c1 = ch > 1 ? buf.getChannelData(1) : c0;
+    const fadeInS = enableFades ? Math.floor(Math.min(1.2, (totalSamples / sr) * 0.14) * sr) : 0;
+    const fadeOutS = enableFades ? Math.floor(Math.min(1.6, (totalSamples / sr) * 0.18) * sr) : 0;
+
+    let p = 44;
+    for (let i = 0; i < totalSamples; i++) {
+      let env = 1.0;
+      if (fadeInS > 0 && i < fadeInS) env *= i / fadeInS;
+      if (fadeOutS > 0 && i > totalSamples - fadeOutS) env *= Math.max(0, (totalSamples - i) / fadeOutS);
+      const idx = loopIfShort ? ((iStart + i) % buf.length) : (iStart + i);
+      const a = Math.max(-1, Math.min(1, c0[idx] * env));
+      dv.setInt16(p, a < 0 ? a * 32768 : a * 32767, true); p += 2;
+      if (ch > 1) {
+        const b = Math.max(-1, Math.min(1, c1[idx] * env));
+        dv.setInt16(p, b < 0 ? b * 32768 : b * 32767, true); p += 2;
+      }
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  function stopAudio() {
+    if (curSrc) {
+      try { curSrc.stop(); curSrc.disconnect(); } catch (e) {}
+      curSrc = null;
+    }
+    try { extractVideo.pause(); } catch (e) {}
+    isPlayingAudio = false;
+    playBtn.classList.remove('playing');
+    playBtn.textContent = '▶️ म्यूज़िक';
+  }
+
+  function applyLiveAudioEnvelope(tNow) {
+    if (!ac || !gainNode || !isPlayingAudio) return;
+    let vol = 0.92;
+    if (enableFades) {
+      const fIn = Math.min(1.2, totalDur * 0.16);
+      const fOut = Math.min(1.8, totalDur * 0.20);
+      if (tNow < fIn) {
+        const r = Math.max(0, tNow / fIn);
+        vol = 0.02 + 0.90 * (r * r * (3 - 2 * r));
+      } else if (totalDur - tNow < fOut) {
+        const r = Math.max(0, (totalDur - tNow) / fOut);
+        vol = 0.92 * (r * r);
+      }
+    }
+    try { gainNode.gain.setTargetAtTime(Math.max(0.004, vol), ac.currentTime, 0.04); } catch (e) {}
+  }
+
+  function updateAudioBadgeUI() {
+    if (audioSourceMode === 'builtin') {
+      activeAudioBadge.textContent = '🥁 इन-बिल्ट म्यूज़िक';
+      activeAudioBadge.style.color = '#ffd700';
+      activeAudioBadge.style.borderColor = 'rgba(255,215,0,0.34)';
+      activeAudioBadge.style.background = 'rgba(255,215,0,0.12)';
+    } else {
+      activeAudioBadge.textContent = '✅ आपका ऑडियो सक्रिय';
+      activeAudioBadge.style.color = '#86efac';
+      activeAudioBadge.style.borderColor = 'rgba(34,197,94,0.55)';
+      activeAudioBadge.style.background = 'rgba(34,197,94,0.16)';
+    }
+  }
+
+  function seekMediaSafely(el, targetSec) {
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        el.removeEventListener('seeked', finish);
+        resolve();
+      };
+      el.addEventListener('seeked', finish, { once: true });
+      try { el.currentTime = targetSec; } catch (e) { finish(); return; }
+      setTimeout(finish, 350);
+    });
+  }
+
+  async function startAudio(fromRelSec, loopMode) {
+    stopAudio();
+    try {
+      const audio = await ensureAudio(true);
+      if (!audio) return false;
+      const rel = Math.max(0, Math.min(totalDur - 0.1, fromRelSec || 0));
+
+      // STRICT RULE: Once custom audio/video is selected, NEVER fall back to built-in music!
+      if (audioSourceMode === 'buffer' && customAudioBuf) {
+        const src = audio.createBufferSource();
+        src.buffer = customAudioBuf;
+        src.loop = !!loopMode;
+        if (loopMode) {
+          src.loopStart = trimStart;
+          src.loopEnd = Math.min(customAudioBuf.duration, trimEnd);
+        }
+        src.connect(gainNode);
+        gainNode.gain.cancelScheduledValues(audio.currentTime);
+        gainNode.gain.setValueAtTime(enableFades && rel < 0.2 ? 0.02 : 0.90, audio.currentTime);
+        const off = Math.min(Math.max(0, customAudioBuf.duration - 0.05), trimStart + rel);
+        if (loopMode) src.start(audio.currentTime, off);
+        else src.start(audio.currentTime, off, Math.max(0.2, totalDur - rel));
+        curSrc = src;
+      } else if (audioSourceMode === 'videoEl' && videoExtractUrl) {
+        connectExtractVideoOnce();
+        gainNode.gain.cancelScheduledValues(audio.currentTime);
+        gainNode.gain.setValueAtTime(enableFades && rel < 0.2 ? 0.02 : 0.90, audio.currentTime);
+        extractVideo.muted = false;
+        extractVideo.volume = 1.0;
+        extractVideo.loop = false;
+        const targetPos = Math.min(Math.max(0, fullSongDur - 0.2), trimStart + rel);
+        await seekMediaSafely(extractVideo, targetPos);
+        await extractVideo.play();
+      } else {
+        const buf = buildFestiveLoopBuffer();
+        const src = audio.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.connect(gainNode);
+        gainNode.gain.cancelScheduledValues(audio.currentTime);
+        gainNode.gain.setValueAtTime(enableFades && rel < 0.2 ? 0.02 : 0.90, audio.currentTime);
+        src.start(audio.currentTime, rel % buf.duration);
+        curSrc = src;
+      }
+
+      isPlayingAudio = true;
+      playBtn.classList.add('playing');
+      playBtn.textContent = '⏹️ रोकें';
+      return true;
+    } catch (err) {
+      setStatus('⚠️ ऑडियो चालू नहीं हो सका — कृपया एक बार स्क्रीन पर टैप करके दोबारा प्रयास करें।', true);
+      return false;
+    }
+  }
+
+  function setupLoadedAudioDuration(rawDur, labelTitle, isExtractedFromVideo) {
+    // Preserve EXACT audio duration without clamping short clips or rounding away accuracy!
+    fullSongDur = Math.max(1.0, Math.round(rawDur * 100) / 100);
+    trimStart = 0;
+    trimEnd = fullSongDur;
+
+    trimStartRng.max = Math.max(0, fullSongDur - 1).toFixed(2);
+    trimStartRng.value = '0';
+    trimEndRng.min = Math.min(1, fullSongDur).toFixed(2);
+    trimEndRng.max = fullSongDur.toFixed(2);
+    trimEndRng.value = fullSongDur.toFixed(2);
+    trimStartLbl.textContent = '0.0s';
+    trimEndLbl.textContent = fullSongDur.toFixed(1) + 's';
+    trimGrid.classList.add('show');
+
+    fullSongBtn.style.display = 'inline-block';
+    fullSongBtn.textContent = '🎵 पूरा ऑडियो (' + fullSongDur.toFixed(1) + 's)';
+    document.querySelectorAll('.dp-btn').forEach(b => b.classList.remove('active'));
+    fullSongBtn.classList.add('active');
+
+    mp3Lbl.textContent = (isExtractedFromVideo ? '🎬→🎵 ' : '🎵 ') + labelTitle;
+    mp3Sub.textContent = (isExtractedFromVideo ? 'वीडियो का ऑडियो सक्रिय • ' : 'आपका गाना सक्रिय • ') + 'लंबाई: ' + fullSongDur.toFixed(1) + 's';
+    clearMp3Btn.classList.add('show');
+    testAudioBtn.classList.add('show');
+    updateAudioBadgeUI();
+
+    applyDuration(fullSongDur);
+    playTime = 0;
+    setStatus(isExtractedFromVideo
+      ? '✅ वीडियो से ऑडियो सफलतापूर्वक जुड़ गया (' + fullSongDur.toFixed(1) + 's)! "▶️ सुनें" दबाकर जाँचें या रील बनाएँ।'
+      : '✅ आपका गाना सफलतापूर्वक जुड़ गया (' + fullSongDur.toFixed(1) + 's)! "▶️ सुनें" दबाकर जाँचें या रील बनाएँ।');
+    if (isPlayingAudio) startAudio(0, true);
+  }
+
+  testAudioBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+    if (isRecording) return;
+    if (isPlayingAudio) stopAudio();
+    else { playTime = 0; startAudio(0, true); }
+  });
+
+  // GUARANTEED ZERO-HANG AUDIO & VIDEO-TO-AUDIO LOADER
+  let audioLoadToken = 0;
+
+  mediaAudioInput.addEventListener('change', async function () {
+    const f = this.files && this.files[0];
+    if (!f) return;
+    selectedMediaFile = f;
+    const myToken = ++audioLoadToken;
+    const isVid = (f.type && f.type.indexOf('video/') === 0) || /\.(mp4|webm|mov|mkv|3gp|m4v)$/i.test(f.name);
+    setStatus(isVid ? '🎬→🎵 वीडियो से ऑडियो निकाला जा रहा है...' : '🎵 आपका गाना लोड हो रहा है...');
+
+    stopAudio();
+
+    try {
+      // STEP 1: Instant MediaElement load (works for ALL audio & video formats without AudioContext hang!)
+      if (videoExtractUrl) URL.revokeObjectURL(videoExtractUrl);
+      videoExtractUrl = URL.createObjectURL(f);
+      extractVideo.src = videoExtractUrl;
+      extractVideo.muted = false;
+      extractVideo.volume = 1.0;
+      extractVideo.load();
+
+      const metaDur = await new Promise((resolve, reject) => {
+        let settled = false;
+        const ok = () => {
+          if (settled) return;
+          settled = true; cleanup();
+          resolve(isFinite(extractVideo.duration) && extractVideo.duration > 0.5 ? extractVideo.duration : 15.0);
+        };
+        const onDur = () => {
+          if (isFinite(extractVideo.duration) && extractVideo.duration > 0.5) ok();
+        };
+        const fail = () => {
+          if (settled) return;
+          settled = true; cleanup();
+          reject(new Error('Media element could not load file'));
+        };
+        function cleanup() {
+          extractVideo.removeEventListener('loadedmetadata', ok);
+          extractVideo.removeEventListener('durationchange', onDur);
+          extractVideo.removeEventListener('error', fail);
+        }
+        extractVideo.addEventListener('loadedmetadata', ok);
+        extractVideo.addEventListener('durationchange', onDur);
+        extractVideo.addEventListener('error', fail);
+        setTimeout(() => { if (!settled) ok(); }, 3500);
+      });
+
+      if (myToken !== audioLoadToken) return;
+
+      customAudioBuf = null;
+      audioSourceMode = 'videoEl';
+      initAudioNodesOnly();
+      connectExtractVideoOnce();
+      setupLoadedAudioDuration(metaDur, f.name, isVid);
+
+      // STEP 2: Background non-blocking upgrade to decoded AudioBuffer (for files <= 35 MB)
+      if (f.size <= 35 * 1024 * 1024) {
+        try {
+          const audio = initAudioNodesOnly();
+          if (audio) {
+            const arr = await f.arrayBuffer();
+            if (myToken !== audioLoadToken) return;
+            const decoded = await audio.decodeAudioData(arr.slice(0));
+            if (myToken !== audioLoadToken) return;
+            if (decoded && decoded.duration > 0.5) {
+              customAudioBuf = decoded;
+              audioSourceMode = 'buffer';
+              if (Math.abs(decoded.duration - fullSongDur) > 0.05) {
+                setupLoadedAudioDuration(decoded.duration, f.name, isVid);
+              } else {
+                updateAudioBadgeUI();
+              }
+            }
+          }
+        } catch (bgDecodeErr) {
+          // Stay in 'videoEl' mode seamlessly!
+        }
+      }
+    } catch (err) {
+      if (myToken !== audioLoadToken) return;
+      try {
+        const audio = initAudioNodesOnly();
+        const arr = await f.arrayBuffer();
+        const decoded = await audio.decodeAudioData(arr.slice(0));
+        if (myToken !== audioLoadToken) return;
+        customAudioBuf = decoded;
+        audioSourceMode = 'buffer';
+        setupLoadedAudioDuration(decoded.duration, f.name, isVid);
+      } catch (err2) {
+        setStatus('⚠️ यह फ़ाइल फ़ॉर्मेट नहीं चल सका — कृपया मानक MP3, M4A या MP4 चुनें।', true);
+      }
+    }
+  });
+
+  function updateTrimRange() {
+    if (audioSourceMode === 'builtin') return;
+    let s = parseFloat(trimStartRng.value) || 0;
+    let e = parseFloat(trimEndRng.value) || fullSongDur;
+    const minSpan = Math.min(1.0, fullSongDur);
+    if (e - s < minSpan) {
+      if (s + minSpan <= fullSongDur) e = s + minSpan;
+      else s = Math.max(0, e - minSpan);
+      trimStartRng.value = s.toFixed(2);
+      trimEndRng.value = e.toFixed(2);
+    }
+    trimStart = s; trimEnd = e;
+    trimStartLbl.textContent = s.toFixed(1) + 's';
+    trimEndLbl.textContent = e.toFixed(1) + 's';
+    document.querySelectorAll('.dp-btn').forEach(b => b.classList.remove('active'));
+    applyDuration(e - s);
+    playTime = 0;
+    if (isPlayingAudio) startAudio(0, true);
+  }
+  trimStartRng.addEventListener('input', updateTrimRange);
+  trimEndRng.addEventListener('input', updateTrimRange);
+
+  clearMp3Btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    stopAudio();
+    customAudioBuf = null;
+    selectedMediaFile = null;
+    audioSourceMode = 'builtin';
+    if (videoExtractUrl) { URL.revokeObjectURL(videoExtractUrl); videoExtractUrl = ''; extractVideo.removeAttribute('src'); }
+    mediaAudioInput.value = '';
+    trimStart = 0; trimEnd = 15; fullSongDur = 15;
+    clearMp3Btn.classList.remove('show');
+    testAudioBtn.classList.remove('show');
+    updateAudioBadgeUI();
+    trimGrid.classList.remove('show');
+    fullSongBtn.style.display = 'none';
+    mp3Lbl.textContent = 'MP3 ऑडियो या कोई भी वीडियो चुनें (टैप करें)';
+    mp3Sub.textContent = 'वीडियो चुनने पर उसका ऑडियो ऑटो-एक्सट्रैक्ट होकर वीडियो की लंबाई सेट करेगा';
+    document.querySelectorAll('.dp-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === '15'));
+    applyDuration(15);
+  });
+
+  // =========================================================================
+  // 6) SHAYARI CONTROLS (Presets + Multi-line + X/Y/Size + Box Style + Color)
+  // =========================================================================
+  SHAYARI_PRESETS.forEach((p, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sh-chip' + (idx === 0 ? ' active' : '');
+    btn.textContent = p.tag;
+    btn.addEventListener('click', function () {
+      shayariChips.querySelectorAll('.sh-chip').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      shayariInp.value = p.text;
+    });
+    shayariChips.appendChild(btn);
+  });
+  shayariInp.value = SHAYARI_PRESETS[0].text;
+
+  shYRng.addEventListener('input', function () {
+    shayariY = (parseFloat(this.value) || 66) / 100;
+    shYLbl.textContent = this.value + '%';
+  });
+  shXRng.addEventListener('input', function () {
+    shayariX = (parseFloat(this.value) || 50) / 100;
+    shXLbl.textContent = this.value + '%';
+  });
+  shSzRng.addEventListener('input', function () {
+    shayariSize = parseInt(this.value, 10) || 22;
+    shSzLbl.textContent = shayariSize + 'px';
+  });
+
+  document.querySelectorAll('#shBoxStyles .sh-opt').forEach(b => {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#shBoxStyles .sh-opt').forEach(el => el.classList.remove('active'));
+      b.classList.add('active');
+      shayariBoxStyle = b.dataset.sbox;
+    });
+  });
+  document.querySelectorAll('#shColors .sh-opt').forEach(b => {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#shColors .sh-opt').forEach(el => el.classList.remove('active'));
+      b.classList.add('active');
+      shayariColor = b.dataset.scol;
+    });
+  });
+
+  // =========================================================================
+  // 7) RESOLUTION-INDEPENDENT RENDERER (540p Preview -> 720p / 1080p / 2K / 4K!)
+  // =========================================================================
+  const SKY_STARS = Array.from({ length: 75 }, (_, i) => ({
+    x: seededRand(i + 1),
+    y: seededRand(i + 99) * 0.88,
+    r: 0.9 + seededRand(i + 201) * 1.9,
+    ph: seededRand(i + 307) * 6.28
+  }));
+
+  const FLOAT_SPARKS = Array.from({ length: 32 }, (_, i) => ({
+    x: seededRand(i + 401),
+    y: seededRand(i + 503),
+    spd: 0.04 + seededRand(i + 607) * 0.06,
+    ph: seededRand(i + 709) * 6.28,
+    sz: 3 + seededRand(i + 811) * 4.5,
+    col: i % 3 === 0 ? '#ffd700' : (i % 3 === 1 ? '#ff85b3' : '#ffffff')
+  }));
+
+  function rrect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y); c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function star4(c, x, y, r, col, al) {
+    c.save(); c.globalAlpha = al; c.fillStyle = col;
+    c.beginPath();
+    c.moveTo(x, y - r);
+    c.quadraticCurveTo(x + r * 0.14, y - r * 0.14, x + r, y);
+    c.quadraticCurveTo(x + r * 0.14, y + r * 0.14, x, y + r);
+    c.quadraticCurveTo(x - r * 0.14, y + r * 0.14, x - r, y);
+    c.quadraticCurveTo(x - r * 0.14, y - r * 0.14, x, y - r);
+    c.closePath(); c.fill(); c.restore();
+  }
+
+  function wrapShayariMultiline(c, rawText, maxW) {
+    const paragraphs = (rawText || '').split(/\r?\n/);
+    const out = [];
+    for (let p = 0; p < paragraphs.length; p++) {
+      const line = paragraphs[p].trim();
+      if (!line) { out.push(''); continue; }
+      const words = line.split(/\s+/);
+      let cur = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = cur ? (cur + ' ' + words[i]) : words[i];
+        if (c.measureText(test).width > maxW && cur) {
+          out.push(cur);
+          cur = words[i];
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) out.push(cur);
+    }
+    return out.slice(0, 7);
+  }
+
+  function drawCoverPhoto(c, x, y, w, h, extraScale, cwRef, useHiRes) {
+    const srcCvs = (useHiRes && highResPhotoCvs) ? highResPhotoCvs : previewPhotoCvs;
+    if (!srcCvs) return;
+    const cov = Math.max(w / srcCvs.width, h / srcCvs.height);
+    const dw = srcCvs.width * cov * zoom * extraScale;
+    const dh = srcCvs.height * cov * zoom * extraScale;
+    const ox = offX * (cwRef / W) * (w / cwRef);
+    const oy = offY * (cwRef / W) * (h / (cwRef * 16 / 9));
+    c.drawImage(srcCvs, x + (w - dw) * 0.5 + ox, y + (h - dh) * 0.5 + oy, dw, dh);
+  }
+
+  function getBeatEnergy(t) {
+    if (analyser && freqData && isPlayingAudio && !isOfflineExporting) {
+      analyser.getByteFrequencyData(freqData);
+      let s = 0; for (let i = 0; i < 6; i++) s += freqData[i];
+      return { bass: s / (6 * 255), bins: freqData };
+    }
+    // During offline FFmpeg/WebCodecs export, sample REAL RMS energy from decoded song!
+    const srcBuf = (audioSourceMode === 'buffer' && customAudioBuf) ? customAudioBuf : builtInTrackBuf;
+    if (isOfflineExporting && srcBuf) {
+      const sr = srcBuf.sampleRate;
+      const ch0 = srcBuf.getChannelData(0);
+      const basePos = Math.floor(((audioSourceMode === 'buffer' ? trimStart : 0) + t) * sr);
+      let rms = 0;
+      const win = 512;
+      for (let i = 0; i < win; i += 4) {
+        const s = ch0[(basePos + i) % ch0.length] || 0;
+        rms += s * s;
+      }
+      const level = Math.min(1, Math.sqrt(rms / (win / 4)) * 2.8);
+      const sim = new Uint8Array(24);
+      for (let i = 0; i < 24; i++) {
+        const wave = 0.45 + 0.55 * Math.abs(Math.sin(t * 5.2 + i * 0.55));
+        sim[i] = Math.min(255, Math.floor(32 + level * wave * 220));
+      }
+      return { bass: level * 0.45, bins: sim };
+    }
+    const sim = new Uint8Array(24);
+    const boost = t >= dropSec ? 1.25 : 0.85;
+    for (let i = 0; i < 24; i++) {
+      sim[i] = Math.min(255, Math.floor((48 + 90 * Math.abs(Math.sin(t * 4.2 + i * 0.45))) * boost));
+    }
+    return { bass: (0.20 + 0.14 * Math.abs(Math.sin(t * 3.8))) * boost, bins: sim };
+  }
+
+  // =========================================================================
+  // PRE-COMPUTED DETERMINISTIC DATA FOR IMPOSSIBLE CINEMA VFX ANIMATIONS
+  // (100% Pure Math -> Butter-Smooth 30fps Preview + Razor-Sharp 4K Export!)
+  // =========================================================================
+  const CONSTELLATION_NODES = Array.from({ length: 28 }, (_, i) => ({
+    x0: 0.06 + seededRand(i * 19 + 3) * 0.88,
+    y0: 0.06 + seededRand(i * 37 + 7) * 0.88,
+    ax: 0.03 + seededRand(i * 53 + 11) * 0.055,
+    ay: 0.03 + seededRand(i * 67 + 13) * 0.055,
+    fx: 0.35 + seededRand(i * 79 + 17) * 0.45,
+    fy: 0.30 + seededRand(i * 89 + 19) * 0.45,
+    ph: seededRand(i * 101 + 23) * 6.283,
+    col: i % 3 === 0 ? '#ffd700' : (i % 3 === 1 ? '#7ce8ff' : '#ff85b3')
+  }));
+
+  const VORTEX_STREAMS = Array.from({ length: 58 }, (_, i) => ({
+    ang0: (Math.PI * 2 * i) / 58 + seededRand(i * 23) * 0.25,
+    rad0: 0.48 + seededRand(i * 41) * 0.56,
+    spin: (i % 2 === 0 ? 1 : -1) * (1.8 + seededRand(i * 61) * 1.6),
+    delay: seededRand(i * 73) * 0.45,
+    size: 1.4 + seededRand(i * 83) * 1.8,
+    col: i % 4 === 0 ? '#7ce8ff' : (i % 3 === 0 ? '#ff7eb6' : '#ffd86b')
+  }));
+
+  const BULLET_CRYSTALS = Array.from({ length: 68 }, (_, i) => {
+    const z = 1 - (2 * (i + 0.5)) / 68;
+    const rXY = Math.sqrt(Math.max(0, 1 - z * z));
+    const th = i * 2.3999632;
+    return {
+      dx: Math.cos(th) * rXY,
+      dy: Math.sin(th) * rXY * 0.88,
+      dz: z,
+      spd: 0.32 + seededRand(i * 31 + 5) * 0.38,
+      rotSpd: (seededRand(i * 47 + 9) - 0.5) * 5.0,
+      sz: 2.0 + seededRand(i * 59 + 13) * 3.0,
+      col: i % 5 === 0 ? '#7ce8ff' : (i % 3 === 0 ? '#ff85b3' : '#ffe078')
+    };
+  });
+
+  const LIGHT_BUTTERFLIES = Array.from({ length: 16 }, (_, i) => ({
+    x0: 0.08 + seededRand(i * 29 + 3) * 0.84,
+    yOff: seededRand(i * 43 + 7),
+    riseSpd: 0.065 + seededRand(i * 59 + 11) * 0.055,
+    swayAmp: 0.06 + seededRand(i * 71 + 13) * 0.08,
+    swayFreq: 0.8 + seededRand(i * 83 + 17) * 0.9,
+    flapFreq: 7.5 + seededRand(i * 97 + 19) * 5.0,
+    ph: seededRand(i * 107 + 23) * 6.283,
+    scale: 0.72 + seededRand(i * 113 + 29) * 0.62,
+    c1: i % 3 === 0 ? '#ffd700' : (i % 3 === 1 ? '#00e5ff' : '#ff6ec7'),
+    c2: i % 3 === 0 ? '#fff6cc' : (i % 3 === 1 ? '#b8f4ff' : '#ffd1eb')
+  }));
+
+  const PORTAL_SPARKS = Array.from({ length: 92 }, (_, i) => ({
+    angOff: (Math.PI * 2 * i) / 92,
+    cycle: 0.45 + seededRand(i * 37 + 5) * 0.45,
+    phase: seededRand(i * 53 + 9),
+    tangSpd: 0.24 + seededRand(i * 67 + 11) * 0.24,
+    outSpd: 0.06 + seededRand(i * 79 + 13) * 0.14,
+    grav: 110 + seededRand(i * 97 + 17) * 115,
+    col: i % 4 === 0 ? '#fff8d6' : (i % 3 === 0 ? '#ff9f1c' : '#ffd24d')
+  }));
+
+  // Cinema Horizontal Anamorphic Lens Flare (Hollywood Sci-Fi Light Streak!)
+  function drawAnamorphicFlare(c, cx, cy, halfW, intensity, colCore, colTint, S) {
+    if (intensity <= 0.02) return;
+    c.save();
+    const g = c.createLinearGradient(cx - halfW, cy, cx + halfW, cy);
+    g.addColorStop(0.00, 'rgba(0,0,0,0)');
+    g.addColorStop(0.22, colTint + (intensity * 0.22).toFixed(3) + ')');
+    g.addColorStop(0.46, colCore + (intensity * 0.72).toFixed(3) + ')');
+    g.addColorStop(0.50, 'rgba(255,255,255,' + Math.min(1, intensity * 0.96).toFixed(3) + ')');
+    g.addColorStop(0.54, colCore + (intensity * 0.72).toFixed(3) + ')');
+    g.addColorStop(0.78, colTint + (intensity * 0.22).toFixed(3) + ')');
+    g.addColorStop(1.00, 'rgba(0,0,0,0)');
+    c.fillStyle = g;
+    c.beginPath();
+    c.ellipse(cx, cy, halfW, 3.8 * S * (0.7 + intensity * 0.8), 0, 0, Math.PI * 2);
+    c.fill();
+
+    // Soft secondary wider chromatic haze bar
+    c.fillStyle = g;
+    c.globalAlpha = 0.35;
+    c.beginPath();
+    c.ellipse(cx, cy, halfW * 0.72, 13 * S, 0, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+  }
+
+  // Living Neural Star-Constellation Web (Delicate laser threads linking nearby drifting stars!)
+  function drawConstellationWeb(c, cw, ch, t, S, alphaBoost) {
+    const pts = [];
+    for (let i = 0; i < CONSTELLATION_NODES.length; i++) {
+      const nd = CONSTELLATION_NODES[i];
+      const x = (nd.x0 + Math.sin(t * nd.fx + nd.ph) * nd.ax) * cw;
+      const y = (nd.y0 + Math.cos(t * nd.fy + nd.ph) * nd.ay) * ch;
+      pts.push({ x, y, col: nd.col, tw: 0.45 + 0.55 * Math.abs(Math.sin(t * 2.4 + nd.ph)) });
+    }
+    const maxDist = 112 * S;
+    const maxDistSq = maxDist * maxDist;
+    c.lineWidth = 0.95 * S;
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const dSq = dx * dx + dy * dy;
+        if (dSq < maxDistSq) {
+          const proximity = 1 - Math.sqrt(dSq) / maxDist;
+          c.globalAlpha = proximity * proximity * 0.46 * alphaBoost;
+          c.strokeStyle = (i + j) % 3 === 0 ? '#7ce8ff' : '#ffd875';
+          c.beginPath();
+          c.moveTo(pts[i].x, pts[i].y);
+          c.lineTo(pts[j].x, pts[j].y);
+          c.stroke();
+        }
+      }
+      // Twinkling Diamond Node
+      star4(c, pts[i].x, pts[i].y, 3.8 * S * pts[i].tw, pts[i].col, 0.55 * pts[i].tw * alphaBoost);
+    }
+  }
+
+  // Twin 3D Intertwining DNA / Aurora Light Ribbons (True Z-Depth Weaving!)
+  function draw3DHelixRibbons(c, cw, ch, t, S, intensity, colA, colB) {
+    const steps = 46;
+    const ribbonConfigs = [
+      { phase: 0,           col: colA, amp: 0.36, freq: 2.3 },
+      { phase: Math.PI,     col: colB, amp: 0.36, freq: 2.3 }
+    ];
+    for (let r = 0; r < ribbonConfigs.length; r++) {
+      const cfg = ribbonConfigs[r];
+      for (let i = 0; i < steps; i++) {
+        const f0 = i / steps;
+        const f1 = (i + 1) / steps;
+        const a0 = f0 * Math.PI * 2 * cfg.freq - t * 2.1 + cfg.phase;
+        const a1 = f1 * Math.PI * 2 * cfg.freq - t * 2.1 + cfg.phase;
+
+        const z0 = Math.cos(a0); // -1 (back) to +1 (front)
+        const depth = 0.45 + 0.55 * (0.5 + 0.5 * z0);
+        const edgeFade = Math.sin(f0 * Math.PI);
+
+        const x0 = cw * (0.5 + Math.sin(a0) * cfg.amp * (0.72 + 0.28 * f0));
+        const y0 = ch * (0.07 + f0 * 0.86);
+        const x1 = cw * (0.5 + Math.sin(a1) * cfg.amp * (0.72 + 0.28 * f1));
+        const y1 = ch * (0.07 + f1 * 0.86);
+
+        // Soft outer plasma ribbon
+        c.globalAlpha = edgeFade * depth * 0.28 * intensity;
+        c.strokeStyle = cfg.col;
+        c.lineWidth = (7.5 * depth) * S;
+        c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+
+        // Razor-bright incandescent inner filament
+        c.globalAlpha = edgeFade * depth * 0.72 * intensity;
+        c.strokeStyle = '#ffffff';
+        c.lineWidth = (1.6 * depth) * S;
+        c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+
+        // Sparkling pearl nodes along the front arc of the helix
+        if (i % 5 === 0 && z0 > 0.2) {
+          star4(c, x0, y0, 4.5 * S * depth, cfg.col, edgeFade * 0.85 * intensity);
+        }
+      }
+    }
+  }
+
+  // 3D Rotating Sacred-Geometry Hologram Mandala (Impossible Mathematical Light Portal!)
+  function drawSacredMandala(c, cx, cy, baseR, t, S, alpha) {
+    if (alpha <= 0.02) return;
+    c.save();
+    c.translate(cx, cy);
+
+    // Subtle 3D perspective tilt wobble
+    const tiltY = 0.76 + 0.14 * Math.sin(t * 0.9);
+    c.scale(1, tiltY);
+
+    // Outer Sacred Rose Curve: r = R * (0.74 + 0.26 * cos(6 * theta))
+    c.save();
+    c.rotate(t * 0.35);
+    c.beginPath();
+    const pts = 96;
+    for (let i = 0; i <= pts; i++) {
+      const th = (Math.PI * 2 * i) / pts;
+      const rad = baseR * (0.76 + 0.24 * Math.cos(6 * th));
+      const px = Math.cos(th) * rad;
+      const py = Math.sin(th) * rad;
+      if (i === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    c.closePath();
+    c.strokeStyle = '#ffd700';
+    c.globalAlpha = alpha * 0.62;
+    c.lineWidth = 2.0 * S;
+    c.stroke();
+
+    // Inner counter-phase rose petals in rose-pink / cyan
+    c.beginPath();
+    for (let i = 0; i <= pts; i++) {
+      const th = (Math.PI * 2 * i) / pts;
+      const rad = baseR * (0.52 + 0.20 * Math.cos(6 * th + Math.PI));
+      const px = Math.cos(th) * rad;
+      const py = Math.sin(th) * rad;
+      if (i === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    c.closePath();
+    c.strokeStyle = '#7ce8ff';
+    c.globalAlpha = alpha * 0.52;
+    c.lineWidth = 1.5 * S;
+    c.stroke();
+    c.restore();
+
+    // Counter-rotating Sacred 12-Point Geometric Star Lattice
+    c.save();
+    c.rotate(-t * 0.52);
+    const polyR = baseR * 0.88;
+    for (let layer = 0; layer < 2; layer++) {
+      c.beginPath();
+      for (let k = 0; k <= 6; k++) {
+        const a = (Math.PI * 2 * k) / 6 + (layer * Math.PI) / 6;
+        const px = Math.cos(a) * polyR;
+        const py = Math.sin(a) * polyR;
+        if (k === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.strokeStyle = layer === 0 ? '#ffe082' : '#ff85b3';
+      c.globalAlpha = alpha * 0.42;
+      c.lineWidth = 1.3 * S;
+      c.stroke();
+    }
+    // Glowing compass dots on 12 vertices
+    for (let k = 0; k < 12; k++) {
+      const a = (Math.PI * 2 * k) / 12;
+      star4(c, Math.cos(a) * polyR, Math.sin(a) * polyR, 4.2 * S, k % 2 ? '#7ce8ff' : '#ffd700', alpha * 0.82);
+    }
+    c.restore();
+
+    c.restore();
+  }
+
+  // MODE 1: TIME-VORTEX 3D (Reverse-Gravity Implosion -> Chromatic Supernova -> Bullet-Time Crystals!)
+  function drawTimeVortexVFX(c, cw, ch, t, S) {
+    const cx = cw * 0.5;
+    const cy = 195 * S; // Locked directly onto the 2026->2027 transformation core!
+
+    // 1. Living Neural Constellation Web across the frame
+    drawConstellationWeb(c, cw, ch, t, S, t >= dropSec ? 0.95 : 0.65);
+
+    // 2. Twin 3D Helix Plasma Ribbons (Gentle before drop, radiant after drop!)
+    draw3DHelixRibbons(c, cw, ch, t, S, t >= dropSec ? 0.85 : 0.42, '#ffd700', '#00e5ff');
+
+    // 3. PRE-DROP REVERSE-GRAVITY IMPLOSION VORTEX (Sparks sucked INWARD into 2026->2027!)
+    const implosionWin = Math.min(2.8, dropSec * 0.72);
+    const impStart = Math.max(0.1, dropSec - implosionWin);
+    if (t >= impStart && t <= dropSec + 0.12) {
+      const u = Math.max(0, Math.min(1, (t - impStart) / implosionWin));
+      const energy = Math.pow(u, 1.5);
+
+      // Core plasma singularity building behind 6->7
+      const coreR = (26 + 95 * energy) * S;
+      const cg = c.createRadialGradient(cx, cy, 2 * S, cx, cy, coreR);
+      cg.addColorStop(0, 'rgba(255,255,255,' + (energy * 0.72).toFixed(3) + ')');
+      cg.addColorStop(0.35, 'rgba(255,210,80,' + (energy * 0.42).toFixed(3) + ')');
+      cg.addColorStop(0.70, 'rgba(255,46,136,' + (energy * 0.16).toFixed(3) + ')');
+      cg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = cg;
+      c.beginPath(); c.arc(cx, cy, coreR, 0, Math.PI * 2); c.fill();
+
+      // 58 logarithmic spiral spark streams pulling INWARD!
+      for (let i = 0; i < VORTEX_STREAMS.length; i++) {
+        const vs = VORTEX_STREAMS[i];
+        const lu = Math.max(0, Math.min(1, (u - vs.delay * 0.45) / (1 - vs.delay * 0.45)));
+        if (lu <= 0.01) continue;
+        const rHead = vs.rad0 * cw * Math.pow(1 - lu, 1.75);
+        const rTail = vs.rad0 * cw * Math.pow(1 - Math.max(0, lu - 0.14), 1.75);
+        const aHead = vs.ang0 + lu * vs.spin * 2.4;
+        const aTail = vs.ang0 + Math.max(0, lu - 0.14) * vs.spin * 2.4;
+
+        const hx = cx + Math.cos(aHead) * rHead;
+        const hy = cy + Math.sin(aHead) * rHead * 1.18;
+        const tx = cx + Math.cos(aTail) * rTail;
+        const ty = cy + Math.sin(aTail) * rTail * 1.18;
+
+        const al = Math.sin(lu * Math.PI) * 0.92;
+        c.globalAlpha = al;
+        c.strokeStyle = vs.col;
+        c.lineWidth = vs.size * S * (0.6 + lu * 0.8);
+        c.beginPath(); c.moveTo(hx, hy); c.lineTo(tx, ty); c.stroke();
+
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.arc(hx, hy, vs.size * 0.75 * S, 0, Math.PI * 2); c.fill();
+      }
+      // Rising Anamorphic Charge Flare right before impact!
+      drawAnamorphicFlare(c, cx, cy, cw * (0.18 + energy * 0.42), energy * 0.85, 'rgba(255,215,100,', 'rgba(0,229,255,', S);
+    }
+
+    // 4. POST-DROP: CHROMATIC PRISM SHOCKWAVE + 3D SACRED MANDALA + BULLET-TIME SUSPENDED CRYSTALS!
+    if (t >= dropSec) {
+      const dt = t - dropSec;
+
+      // A) 3-Channel Chromatic Dispersion Shockwave Rings (Cyan + Gold + Magenta!)
+      if (dt < 1.35) {
+        const sp = dt / 1.35;
+        const easeOut = 1 - Math.pow(1 - sp, 3.0);
+        const ringAlpha = Math.pow(1 - sp, 1.5);
+        const rings = [
+          { scale: 1.06, col: '#00e5ff', w: 2.8 },
+          { scale: 1.00, col: '#ffd700', w: 4.0 },
+          { scale: 0.94, col: '#ff2e88', w: 2.6 }
+        ];
+        for (let k = 0; k < rings.length; k++) {
+          c.globalAlpha = ringAlpha * 0.78;
+          c.strokeStyle = rings[k].col;
+          c.lineWidth = rings[k].w * S * (1 - sp * 0.5);
+          c.beginPath();
+          c.arc(cx, cy, (20 + easeOut * cw * 1.15) * rings[k].scale, 0, Math.PI * 2);
+          c.stroke();
+        }
+        // Grand Hollywood Anamorphic Supernova Lens Flare!
+        drawAnamorphicFlare(c, cx, cy, cw * (0.55 + easeOut * 0.35), Math.pow(1 - sp, 1.7) * 1.0, 'rgba(255,220,120,', 'rgba(0,229,255,', S);
+      }
+
+      // B) Persistent 3D Sacred-Geometry Hologram Mandala glowing softly behind 2027!
+      const mandalaIn = Math.min(1, dt / 0.55);
+      const mandalaPulse = 1 + 0.04 * Math.sin(dt * 3.0);
+      drawSacredMandala(c, cx, cy, 138 * S * mandalaIn * mandalaPulse, dt, S, mandalaIn * 0.72);
+
+      // C) BULLET-TIME TIME-FREEZE CRYSTAL SUSPENSION (Fast burst -> Sudden Slow-Mo 3D Orbit -> Gold Melt!)
+      const btLife = Math.min(4.6, Math.max(2.6, totalDur - dropSec));
+      if (dt < btLife) {
+        // Non-linear time warp curve: rockets outward in 0.45s, then freezes in 3D bullet-time!
+        const warpedDist = (dt < 0.48)
+          ? (dt / 0.48) * 0.78
+          : 0.78 + Math.min(0.42, (dt - 0.48) * 0.10);
+        const orbitAngle = (dt > 0.40) ? (dt - 0.40) * 0.62 : 0; // Camera 3D orbit during time-freeze!
+        const cosO = Math.cos(orbitAngle), sinO = Math.sin(orbitAngle);
+        const meltGrav = dt > 1.8 ? Math.pow(dt - 1.8, 2) * 34 * S : 0;
+        const btFade = dt < btLife - 1.0 ? 1 : Math.max(0, (btLife - dt) / 1.0);
+
+        for (let i = 0; i < BULLET_CRYSTALS.length; i++) {
+          const cr = BULLET_CRYSTALS[i];
+          const x3 = cr.dx * cr.spd * warpedDist * cw;
+          const y3 = cr.dy * cr.spd * warpedDist * cw;
+          const z3 = cr.dz * cr.spd * warpedDist * cw;
+
+          // Rotate 3D particle cloud around Y-axis for true Bullet-Time Matrix camera sweep!
+          const rx = x3 * cosO - z3 * sinO;
+          const rz = x3 * sinO + z3 * cosO;
+          const persp = 520 * S / Math.max(160 * S, 520 * S - rz);
+
+          const px = cx + rx * persp;
+          const py = cy + y3 * persp + meltGrav * (0.6 + 0.4 * persp);
+          const sz = cr.sz * S * persp;
+          const shimmer = 0.62 + 0.38 * Math.sin(dt * 9 + i * 2.1);
+
+          // Draw faceted rotating diamond crystal spark
+          c.save();
+          c.translate(px, py);
+          c.rotate(dt * cr.rotSpd + i);
+          c.globalAlpha = btFade * shimmer * Math.min(1, 0.45 + persp * 0.5);
+          c.fillStyle = cr.col;
+          c.beginPath();
+          c.moveTo(0, -sz * 1.45);
+          c.lineTo(sz * 0.72, 0);
+          c.lineTo(0, sz * 1.45);
+          c.lineTo(-sz * 0.72, 0);
+          c.closePath();
+          c.fill();
+
+          c.fillStyle = '#ffffff';
+          c.beginPath(); c.arc(0, 0, sz * 0.38, 0, Math.PI * 2); c.fill();
+          c.restore();
+        }
+      }
+    }
+  }
+
+  // MODE 2: SPINNING 3D SLING-RING SPARK PORTAL + HYPERSPACE WARP!
+  function drawSparkPortalVFX(c, cw, ch, t, S) {
+    const cx = cw * 0.5;
+    const cy = 195 * S;
+    const isDrop = t >= dropSec;
+    const dtDrop = Math.max(0, t - dropSec);
+
+    // Growing portal radius (charges steadily before drop, opens wide at drop!)
+    const preGrow = Math.min(1, t / Math.max(0.5, dropSec));
+    const portR = (isDrop
+      ? (138 + 18 * Math.sin(dtDrop * 2.6))
+      : (42 + 86 * Math.pow(preGrow, 1.35))) * S;
+    const tiltY = 0.84 + 0.08 * Math.sin(t * 1.3);
+
+    // 1. Hyperspace Starlight Warp Streaks rushing outward from portal center!
+    const warpAlpha = isDrop ? 0.68 : (0.28 + preGrow * 0.32);
+    for (let i = 0; i < 42; i++) {
+      const a = (Math.PI * 2 * i) / 42 + seededRand(i * 19) * 0.14;
+      const spd = 0.45 + seededRand(i * 31) * 0.55;
+      const prog = (t * spd + seededRand(i * 47)) % 1;
+      const r0 = portR * 0.6 + Math.pow(prog, 2.2) * cw * 0.95;
+      const r1 = r0 + (18 + prog * 68) * S;
+      const al = Math.sin(prog * Math.PI) * warpAlpha;
+      c.globalAlpha = al;
+      c.strokeStyle = i % 3 === 0 ? '#7ce8ff' : '#ffd875';
+      c.lineWidth = (1.1 + prog * 1.4) * S;
+      c.beginPath();
+      c.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 1.25);
+      c.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * 1.25);
+      c.stroke();
+    }
+
+    // 2. Molten Golden Portal Perimeter Rings (Layered glowing fiery arcs)
+    c.save();
+    c.translate(cx, cy);
+    c.scale(1, tiltY);
+    for (let ring = 0; ring < 3; ring++) {
+      const rOff = portR + (ring - 1) * 4.5 * S;
+      c.strokeStyle = ring === 1 ? '#fff7d6' : (ring === 0 ? '#ff9f1c' : '#ff5500');
+      c.globalAlpha = ring === 1 ? 0.86 : 0.48;
+      c.lineWidth = (ring === 1 ? 3.2 : 6.5) * S;
+      c.beginPath();
+      c.arc(0, 0, rOff, 0, Math.PI * 2);
+      c.stroke();
+    }
+    c.restore();
+
+    // 3. 92 Tangential Whipping Sling-Ring Sparks flying off the spinning edge!
+    const spinSpeed = isDrop ? 5.2 : (2.6 + preGrow * 2.4);
+    for (let i = 0; i < PORTAL_SPARKS.length; i++) {
+      const ps = PORTAL_SPARKS[i];
+      const u = ((t / ps.cycle) + ps.phase) % 1; // 0 = just detached from ring, 1 = burnt out
+      const emitAngle = ps.angOff + t * spinSpeed;
+      const ex = cx + Math.cos(emitAngle) * portR;
+      const ey = cy + Math.sin(emitAngle) * portR * tiltY;
+
+      // Tangent direction vector (-sin, cos)
+      const txDir = -Math.sin(emitAngle);
+      const tyDir = Math.cos(emitAngle) * tiltY;
+      const rxDir = Math.cos(emitAngle);
+      const ryDir = Math.sin(emitAngle) * tiltY;
+
+      function sparkPos(uu) {
+        const distT = uu * ps.tangSpd * cw;
+        const distR = uu * ps.outSpd * cw;
+        const sx = ex + txDir * distT + rxDir * distR;
+        const sy = ey + tyDir * distT + ryDir * distR + 0.5 * ps.grav * S * uu * uu;
+        return [sx, sy];
+      }
+
+      const p0 = sparkPos(u);
+      const p1 = sparkPos(Math.max(0, u - 0.08));
+      const al = Math.min(1, u * 8) * Math.pow(1 - u, 1.45);
+      if (al < 0.02) continue;
+
+      c.globalAlpha = al * 0.92;
+      c.strokeStyle = u < 0.25 ? '#ffffff' : ps.col;
+      c.lineWidth = (2.1 * (1 - u * 0.55)) * S;
+      c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
+
+      c.fillStyle = '#fff9e0';
+      c.beginPath(); c.arc(p0[0], p0[1], 1.5 * S * (1 - u * 0.5), 0, Math.PI * 2); c.fill();
+    }
+
+    // 4. Anamorphic Drop Flash + Sacred Ring Accent
+    if (isDrop && dtDrop < 1.2) {
+      const f = Math.pow(1 - dtDrop / 1.2, 1.6);
+      drawAnamorphicFlare(c, cx, cy, cw * 0.78, f, 'rgba(255,215,90,', 'rgba(255,95,40,', S);
+    }
+    drawConstellationWeb(c, cw, ch, t, S, 0.45);
+  }
+
+  // MODE 3: LUMINOUS 3D LIGHT BUTTERFLIES + AURORA SILK RIBBONS!
+  function drawMagicButterfliesVFX(c, cw, ch, t, S) {
+    // 1. Twin Dreamy Aurora Silk Ribbons (Rose-Gold & Electric Aqua)
+    draw3DHelixRibbons(c, cw, ch, t, S, t >= dropSec ? 0.95 : 0.62, '#ff85b3', '#7ce8ff');
+
+    // 2. 16 Animated Glowing Holographic Light Butterflies fluttering upward with wingtip stardust!
+    for (let i = 0; i < LIGHT_BUTTERFLIES.length; i++) {
+      const bf = LIGHT_BUTTERFLIES[i];
+      const prog = (bf.yOff + t * bf.riseSpd) % 1.18;
+      const yNorm = 1.08 - prog;
+      const sway = Math.sin(t * bf.swayFreq + bf.ph) * bf.swayAmp;
+      const bx = (bf.x0 + sway) * cw;
+      const by = yNorm * ch;
+
+      // Heading tangent angle so butterfly tilts gracefully into its flight curve!
+      const dxDt = Math.cos(t * bf.swayFreq + bf.ph) * bf.swayAmp * bf.swayFreq;
+      const tilt = Math.atan2(dxDt, bf.riseSpd * 1.4) * 0.65;
+
+      // Realistic wing flap projection (3D foreshortening of wing width!)
+      const flap = 0.22 + 0.78 * Math.abs(Math.sin(t * bf.flapFreq + bf.ph));
+      const bFade = Math.min(1, Math.max(0, (1.08 - yNorm) * 5)) * Math.min(1, Math.max(0, (yNorm + 0.08) * 5));
+      const sz = 14 * S * bf.scale * (t >= dropSec ? 1.12 : 0.95);
+
+      // Trailing fairy stardust behind butterfly!
+      for (let k = 1; k <= 5; k++) {
+        const tp = t - k * 0.07;
+        const pPrev = (bf.yOff + tp * bf.riseSpd) % 1.18;
+        const pyPrev = (1.08 - (pPrev < 0 ? pPrev + 1.18 : pPrev)) * ch;
+        const pxPrev = (bf.x0 + Math.sin(tp * bf.swayFreq + bf.ph) * bf.swayAmp) * cw;
+        const dustAl = bFade * (1 - k / 6) * 0.72;
+        star4(c, pxPrev + Math.sin(t * 7 + k * 2) * 3 * S, pyPrev, (3.0 - k * 0.4) * S, bf.c1, dustAl);
+      }
+
+      // Draw Luminous Dual-Wing Butterfly Silhouette
+      c.save();
+      c.translate(bx, by);
+      c.rotate(tilt);
+
+      // Soft wing halo glow
+      const bg = c.createRadialGradient(0, 0, 1 * S, 0, 0, sz * 1.9);
+      bg.addColorStop(0, bf.c2);
+      bg.addColorStop(0.45, bf.c1);
+      bg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.globalAlpha = bFade * 0.32;
+      c.fillStyle = bg;
+      c.beginPath(); c.arc(0, 0, sz * 1.9, 0, Math.PI * 2); c.fill();
+
+      // Left & Right Wings (mirrored with live flap foreshortening)
+      for (let side = -1; side <= 1; side += 2) {
+        c.save();
+        c.scale(side * flap, 1);
+
+        // Upper Wing
+        c.globalAlpha = bFade * 0.88;
+        c.fillStyle = bf.c1;
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.bezierCurveTo(sz * 0.45, -sz * 1.15, sz * 1.55, -sz * 0.75, sz * 1.05, 0.1 * sz);
+        c.bezierCurveTo(sz * 0.7, sz * 0.25, sz * 0.25, sz * 0.15, 0, 0);
+        c.fill();
+
+        // Lower Wing
+        c.globalAlpha = bFade * 0.75;
+        c.fillStyle = bf.c2;
+        c.beginPath();
+        c.moveTo(0, 0.05 * sz);
+        c.bezierCurveTo(sz * 0.85, sz * 0.15, sz * 0.95, sz * 1.05, sz * 0.25, sz * 0.85);
+        c.bezierCurveTo(sz * 0.05, sz * 0.7, 0, sz * 0.3, 0, 0.05 * sz);
+        c.fill();
+
+        // Bright white luminous wing vein highlight
+        c.globalAlpha = bFade * 0.85;
+        c.strokeStyle = '#ffffff';
+        c.lineWidth = 1.0 * S;
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(sz * 0.65, -sz * 0.55, sz * 0.92, -sz * 0.22);
+        c.stroke();
+
+        c.restore();
+      }
+
+      // Glowing body core
+      c.globalAlpha = bFade * 0.96;
+      c.fillStyle = '#ffffff';
+      c.beginPath();
+      c.ellipse(0, 0, 1.4 * S, sz * 0.48, 0, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+
+    // 3. Drop Prism Lens Flare + Sacred Halo
+    if (t >= dropSec) {
+      const dt = t - dropSec;
+      if (dt < 1.4) {
+        drawAnamorphicFlare(c, cw * 0.5, 195 * S, cw * 0.72, Math.pow(1 - dt / 1.4, 1.6), 'rgba(255,150,210,', 'rgba(124,232,255,', S);
+      }
+      drawSacredMandala(c, cw * 0.5, 195 * S, 126 * S * Math.min(1, dt / 0.6), dt, S, Math.min(1, dt / 0.6) * 0.45);
+    }
+  }
+
+  function drawUltraFireworks(c, cw, ch, t, S) {
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+
+    // A) IMPOSSIBLE CINEMA VFX LAYER (Based on selected Spark VFX Mode!)
+    if (sparkVfxMode === 'timevortex') {
+      drawTimeVortexVFX(c, cw, ch, t, S);
+    } else if (sparkVfxMode === 'portal') {
+      drawSparkPortalVFX(c, cw, ch, t, S);
+    } else if (sparkVfxMode === 'butterfly') {
+      drawMagicButterfliesVFX(c, cw, ch, t, S);
+    } else if (t >= dropSec && t - dropSec < 1.3) {
+      // Classic Royal mode gets sleek Hollywood Anamorphic Lens Flare at drop!
+      drawAnamorphicFlare(c, cw * 0.5, 195 * S, cw * 0.72, Math.pow(1 - (t - dropSec) / 1.3, 1.6), 'rgba(255,215,100,', 'rgba(255,130,60,', S);
+    }
+
+    // B) Delicate Shooting Stars
+    for (let i = 0; i < shootingStars.length; i++) {
+      const st = shootingStars[i];
+      const dt = t - st.t0;
+      if (dt < 0 || dt > st.dur) continue;
+      const p = dt / st.dur;
+      const easeP = 1 - Math.pow(1 - p, 1.4);
+      const hx = (st.x0 + st.dx * easeP) * cw;
+      const hy = (st.y0 + st.dy * easeP) * ch;
+      const tx = (st.x0 + st.dx * Math.max(0, easeP - 0.26)) * cw;
+      const ty = (st.y0 + st.dy * Math.max(0, easeP - 0.26)) * ch;
+      const al = Math.sin(p * Math.PI);
+
+      const grd = c.createLinearGradient(hx, hy, tx, ty);
+      grd.addColorStop(0, 'rgba(255,255,255,0.95)');
+      grd.addColorStop(0.35, 'rgba(255,220,140,0.65)');
+      grd.addColorStop(1, 'rgba(255,200,100,0)');
+      c.globalAlpha = al * 0.78;
+      c.strokeStyle = grd;
+      c.lineWidth = 2.0 * S;
+      c.beginPath(); c.moveTo(hx, hy); c.lineTo(tx, ty); c.stroke();
+
+      c.fillStyle = '#ffffff';
+      c.globalAlpha = al * 0.9;
+      c.beginPath(); c.arc(hx, hy, 2.2 * S, 0, Math.PI * 2); c.fill();
+    }
+
+    // C) Smooth Curving Launch Rockets
+    for (let i = 0; i < cometStreaks.length; i++) {
+      const cm = cometStreaks[i];
+      const dt = t - cm.t0;
+      if (dt < 0 || dt > cm.dur) continue;
+      const p = dt / cm.dur;
+      const fadeOut = p > 0.88 ? Math.max(0, (1 - p) / 0.12) : Math.min(1, p * 5);
+
+      function rocketPos(pp) {
+        const ep = 1 - Math.pow(1 - Math.max(0, Math.min(1, pp)), 2.15);
+        const rx = (cm.x0 + (cm.x1 - cm.x0) * ep + Math.sin(pp * Math.PI * 2.5) * (cm.wiggle || 0.012) * (1 - pp)) * cw;
+        const ry = (1.03 - (1.03 - cm.y1) * ep) * ch;
+        return [rx, ry];
+      }
+
+      const pHead = rocketPos(p);
+      const pMid  = rocketPos(p - 0.07);
+      const pTail = rocketPos(p - 0.17);
+
+      const grd = c.createLinearGradient(pHead[0], pHead[1], pTail[0], pTail[1]);
+      grd.addColorStop(0, '#fffef5');
+      grd.addColorStop(0.28, cm.col || '#ffd260');
+      grd.addColorStop(1, 'rgba(255, 160, 40, 0)');
+      c.globalAlpha = fadeOut * 0.85;
+      c.strokeStyle = grd;
+      c.lineWidth = 2.5 * S;
+      c.beginPath();
+      c.moveTo(pHead[0], pHead[1]);
+      c.quadraticCurveTo(pMid[0], pMid[1], pTail[0], pTail[1]);
+      c.stroke();
+
+      const hg = c.createRadialGradient(pHead[0], pHead[1], 0.5 * S, pHead[0], pHead[1], 10 * S);
+      hg.addColorStop(0, 'rgba(255,255,245,0.95)');
+      hg.addColorStop(0.4, 'rgba(255,210,110,0.42)');
+      hg.addColorStop(1, 'rgba(255,180,60,0)');
+      c.globalAlpha = fadeOut;
+      c.fillStyle = hg;
+      c.beginPath(); c.arc(pHead[0], pHead[1], 10 * S, 0, Math.PI * 2); c.fill();
+    }
+
+    // D) Realistic Physics 3D Silk Fireworks Shells (Balanced cleanly with VFX layers!)
+    const fwWeight = (sparkVfxMode === 'classic') ? 1.0 : 0.78;
+    for (let bIdx = 0; bIdx < burstEvents.length; bIdx++) {
+      const b = burstEvents[bIdx];
+      const dt = t - b.t0;
+      const life = b.life || 2.5;
+      if (dt < 0 || dt > life) continue;
+
+      const p = dt / life;
+      const bx = b.x * cw;
+      const by = b.y * ch;
+      const maxR = b.r * cw;
+      const isWillow = (b.type === 'willow' || b.type === 'giant_palm');
+      const isGiant = (b.type === 'giant_palm');
+
+      if (p < 0.48) {
+        const bp = 1 - p / 0.48;
+        const smoothBloom = bp * bp;
+        const bloomR = maxR * (0.85 + (1 - bp) * 0.55);
+        const ag = c.createRadialGradient(bx, by, 2 * S, bx, by, bloomR);
+        ag.addColorStop(0.00, 'rgba(255, 252, 238, ' + (smoothBloom * 0.52 * fwWeight).toFixed(3) + ')');
+        ag.addColorStop(0.24, (b.bloom || 'rgba(255, 200, 90,') + (smoothBloom * 0.24 * fwWeight).toFixed(3) + ')');
+        ag.addColorStop(0.62, (b.bloom || 'rgba(255, 200, 90,') + (smoothBloom * 0.07 * fwWeight).toFixed(3) + ')');
+        ag.addColorStop(1.00, 'rgba(0, 0, 0, 0)');
+        c.globalAlpha = 1;
+        c.fillStyle = ag;
+        c.beginPath(); c.arc(bx, by, bloomR, 0, Math.PI * 2); c.fill();
+
+        // Subtle horizontal flare on giant shell ignition!
+        if (isGiant && p < 0.24) {
+          drawAnamorphicFlare(c, bx, by, maxR * 1.15, (1 - p / 0.24) * 0.72, 'rgba(255,220,120,', 'rgba(255,140,60,', S);
+        }
+      }
+
+      const drag = isWillow ? 1.55 : 1.95;
+      const grav = isGiant ? 78 * S : (isWillow ? 66 * S : 36 * S);
+      const trailStep = isGiant ? 0.068 : (isWillow ? 0.060 : 0.044);
+      const segs = isWillow ? 4 : 3;
+      const normDenom = 1 - Math.exp(-drag * life);
+
+      const masterFade = (p < 0.55
+        ? Math.min(1, p / 0.05)
+        : Math.pow(Math.max(0, 1 - (p - 0.55) / 0.45), 1.55)) * fwWeight;
+
+      for (let i = 0; i < b.count; i++) {
+        const seed = bIdx * 131 + i;
+        let dx, dy, depth;
+
+        if (b.type === 'heart') {
+          const a = (Math.PI * 2 * i) / b.count;
+          const jitter = 0.94 + seededRand(seed) * 0.12;
+          dx = (16 * Math.pow(Math.sin(a), 3) / 16) * 0.86 * jitter;
+          dy = (-(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16) * 0.86 * jitter;
+          depth = 0.85 + 0.15 * seededRand(seed + 9);
+        } else {
+          const z3 = 1 - (2 * (i + 0.5)) / b.count;
+          const rXY = Math.sqrt(Math.max(0, 1 - z3 * z3));
+          const theta = i * 2.3999632 + seededRand(seed) * 0.25;
+          const spdVar = (b.type === 'double_ring' && i % 3 === 0)
+            ? (0.48 + seededRand(seed + 17) * 0.14)
+            : (0.76 + seededRand(seed + 17) * 0.30);
+          dx = Math.cos(theta) * rXY * spdVar;
+          dy = Math.sin(theta) * rXY * spdVar * 0.92;
+          depth = 0.60 + 0.40 * (0.5 + 0.5 * z3);
+        }
+
+        const rScale = maxR * (0.82 + 0.25 * depth);
+        const gLocal = grav * (0.88 + seededRand(seed + 29) * 0.24);
+        const glitter = (p > 0.42)
+          ? (0.62 + 0.38 * Math.sin(dt * 16 + seed * 1.7))
+          : (0.88 + 0.12 * Math.sin(dt * 10 + seed));
+        const sparkAlpha = masterFade * depth * glitter;
+        if (sparkAlpha < 0.025) continue;
+
+        const ptsX = [];
+        const ptsY = [];
+        for (let s = 0; s <= segs; s++) {
+          const tau = Math.max(0, dt - s * trailStep);
+          const dist = ((1 - Math.exp(-drag * tau)) / normDenom) * rScale;
+          ptsX.push(bx + dx * dist);
+          ptsY.push(by + dy * dist + 0.5 * gLocal * tau * tau);
+        }
+
+        const baseW = (isGiant ? 2.6 : (isWillow ? 2.1 : 1.9)) * S * depth;
+        for (let s = 0; s < segs; s++) {
+          const frac = 1 - s / segs;
+          c.globalAlpha = sparkAlpha * frac * (s === 0 ? 0.95 : 0.68);
+          c.strokeStyle = (s === 0 && p < 0.22) ? b.core : (s < segs - 1 ? b.col : b.tail);
+          c.lineWidth = Math.max(0.6 * S, baseW * (0.38 + 0.62 * frac));
+          c.beginPath();
+          c.moveTo(ptsX[s], ptsY[s]);
+          c.lineTo(ptsX[s + 1], ptsY[s + 1]);
+          c.stroke();
+        }
+
+        const headR = (isGiant ? 2.3 : 1.8) * S * depth;
+        c.globalAlpha = sparkAlpha * 0.32;
+        c.fillStyle = b.col;
+        c.beginPath(); c.arc(ptsX[0], ptsY[0], headR * 2.3, 0, Math.PI * 2); c.fill();
+
+        c.globalAlpha = sparkAlpha * 0.96;
+        c.fillStyle = p < 0.35 ? '#ffffff' : b.core;
+        c.beginPath(); c.arc(ptsX[0], ptsY[0], headR, 0, Math.PI * 2); c.fill();
+      }
+    }
+
+    // E) Soft Floating Warm Bokeh Ember Motes
+    for (let i = 0; i < FLOAT_SPARKS.length; i++) {
+      const f = FLOAT_SPARKS[i];
+      const fy = (f.y - t * f.spd * 0.72) % 1;
+      const yPos = (fy < 0 ? fy + 1 : fy) * ch;
+      const xPos = (f.x + Math.sin(t * 0.85 + f.ph) * 0.022) * cw;
+      const al = (0.16 + 0.44 * Math.abs(Math.sin(t * 1.9 + f.ph))) * (t >= dropSec ? 0.90 : 0.62);
+      const mr = (f.sz * 0.72) * S;
+      const mg = c.createRadialGradient(xPos, yPos, 0.2 * S, xPos, yPos, mr * 2.0);
+      mg.addColorStop(0, '#fffdf2');
+      mg.addColorStop(0.45, f.col);
+      mg.addColorStop(1, 'rgba(255, 200, 80, 0)');
+      c.globalAlpha = al;
+      c.fillStyle = mg;
+      c.beginPath(); c.arc(xPos, yPos, mr * 2.0, 0, Math.PI * 2); c.fill();
+    }
+
+    c.restore();
+  }
+
+  function paintFrame(targetCtx, cw, ch, t, useHiRes) {
+    const S = cw / 540; // Exact resolution multiplier: 1x (540p), 2x (1080p), 2.66x (2K), 4x (4K)!
+    const isAfterDrop = t >= dropSec;
+    const { bass, bins } = getBeatEnergy(t);
+
+    // 1. Night Sky Backdrop
+    const bg = targetCtx.createLinearGradient(0, 0, 0, ch);
+    if (!isAfterDrop) {
+      bg.addColorStop(0, '#0a0f1f');
+      bg.addColorStop(0.55, '#151226');
+      bg.addColorStop(1, '#080610');
+    } else {
+      bg.addColorStop(0, '#0c1528');
+      bg.addColorStop(0.55, '#191c34');
+      bg.addColorStop(1, '#080912');
+    }
+    targetCtx.fillStyle = bg;
+    targetCtx.fillRect(0, 0, cw, ch);
+
+    for (let i = 0; i < SKY_STARS.length; i++) {
+      const st = SKY_STARS[i];
+      targetCtx.fillStyle = '#ffffff';
+      targetCtx.globalAlpha = 0.22 + 0.58 * Math.abs(Math.sin(t * 2.3 + st.ph));
+      targetCtx.beginPath(); targetCtx.arc(st.x * cw, st.y * ch, st.r * S, 0, Math.PI * 2); targetCtx.fill();
+    }
+    targetCtx.globalAlpha = 1;
+
+    // 2. CRYSTAL-CLEAR PHOTO LAYER
+    const kb = 1.0 + 0.055 * Math.sin(t * 0.42) + bass * 0.015;
+    if (mode === 'fullclear' && previewPhotoCvs) {
+      drawCoverPhoto(targetCtx, 0, 0, cw, ch, kb, cw, useHiRes);
+      const darkFactor = Math.max(0.04, 1.0 - photoClarity);
+      const vig = targetCtx.createLinearGradient(0, 0, 0, ch);
+      vig.addColorStop(0.00, 'rgba(5, 6, 14, ' + Math.min(0.68, 0.34 + darkFactor * 0.85).toFixed(2) + ')');
+      vig.addColorStop(0.26, 'rgba(5, 6, 14, ' + (darkFactor * 0.42).toFixed(2) + ')');
+      vig.addColorStop(0.72, 'rgba(5, 6, 14, ' + (darkFactor * 0.38).toFixed(2) + ')');
+      vig.addColorStop(1.00, 'rgba(4, 4, 10, ' + Math.min(0.72, 0.36 + darkFactor * 0.90).toFixed(2) + ')');
+      targetCtx.fillStyle = vig;
+      targetCtx.fillRect(0, 0, cw, ch);
+    }
+
+    // 3. HIGH-INTENSITY FIREWORKS LAYER
+    drawUltraFireworks(targetCtx, cw, ch, t, S);
+
+    // 4. Optional Portrait Card / Royal Halo Photo Modes
+    if (mode === 'glasscard') {
+      const cardW = 340 * S, cardH = 430 * S;
+      const cx = cw * 0.5, cy = ch * 0.62 + Math.sin(t * 1.4) * 5 * S;
+      targetCtx.save();
+      targetCtx.translate(cx, cy);
+      targetCtx.rotate(Math.sin(t * 0.8) * 0.012);
+      const rim = targetCtx.createLinearGradient(-cardW / 2, -cardH / 2, cardW / 2, cardH / 2);
+      rim.addColorStop(0, '#ffd700'); rim.addColorStop(0.5, '#ffffff'); rim.addColorStop(1, '#ff2e88');
+      targetCtx.fillStyle = rim;
+      rrect(targetCtx, -cardW / 2 - 4 * S, -cardH / 2 - 4 * S, cardW + 8 * S, cardH + 8 * S, 24 * S);
+      targetCtx.fill();
+
+      targetCtx.save();
+      rrect(targetCtx, -cardW / 2, -cardH / 2, cardW, cardH, 20 * S);
+      targetCtx.clip();
+      if (previewPhotoCvs) {
+        drawCoverPhoto(targetCtx, -cardW / 2, -cardH / 2, cardW, cardH, 1.0 + 0.04 * Math.sin(t * 0.6), cw, useHiRes);
+        const sx = (((t * 180) % 900) - 450) * S;
+        const sh = targetCtx.createLinearGradient(sx - 75 * S, -cardH / 2, sx + 75 * S, cardH / 2);
+        sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, 'rgba(255,255,255,0.20)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+        targetCtx.fillStyle = sh; targetCtx.fillRect(-cardW / 2, -cardH / 2, cardW, cardH);
+      } else {
+        targetCtx.fillStyle = 'rgba(18, 12, 34, 0.88)';
+        targetCtx.fillRect(-cardW / 2, -cardH / 2, cardW, cardH);
+        targetCtx.fillStyle = '#ffe88a';
+        targetCtx.textAlign = 'center';
+        targetCtx.font = '800 ' + Math.round(22 * S) + 'px system-ui, "Noto Sans Devanagari", sans-serif';
+        targetCtx.fillText('अपनी फ़ोटो चुनें ✨', 0, 8 * S);
+      }
+      targetCtx.restore();
+      targetCtx.restore();
+
+    } else if (mode === 'royalhalo') {
+      const rad = (150 + bass * 8) * S;
+      const cx = cw * 0.5, cy = ch * 0.62;
+      targetCtx.save();
+      targetCtx.translate(cx, cy);
+      targetCtx.rotate(t * 0.4);
+      targetCtx.strokeStyle = 'rgba(255, 215, 0, 0.68)';
+      targetCtx.lineWidth = 2.2 * S;
+      targetCtx.setLineDash([8 * S, 8 * S]);
+      targetCtx.beginPath(); targetCtx.arc(0, 0, rad + 18 * S, 0, Math.PI * 2); targetCtx.stroke();
+      targetCtx.restore();
+
+      targetCtx.save();
+      const rg = targetCtx.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
+      rg.addColorStop(0, '#ffd700'); rg.addColorStop(0.5, '#ffffff'); rg.addColorStop(1, '#ff2e88');
+      targetCtx.strokeStyle = rg; targetCtx.lineWidth = 7 * S;
+      targetCtx.beginPath(); targetCtx.arc(cx, cy, rad + 4 * S, 0, Math.PI * 2); targetCtx.stroke();
+      targetCtx.beginPath(); targetCtx.arc(cx, cy, rad, 0, Math.PI * 2); targetCtx.clip();
+      if (previewPhotoCvs) {
+        drawCoverPhoto(targetCtx, cx - rad, cy - rad, rad * 2, rad * 2, 1.0 + 0.04 * Math.sin(t * 0.6), cw, useHiRes);
+      } else {
+        targetCtx.fillStyle = 'rgba(18, 12, 34, 0.88)';
+        targetCtx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+        targetCtx.fillStyle = '#ffe88a';
+        targetCtx.textAlign = 'center';
+        targetCtx.font = '800 ' + Math.round(21 * S) + 'px system-ui, "Noto Sans Devanagari", sans-serif';
+        targetCtx.fillText('अपनी फ़ोटो चुनें ✨', cx, cy + 6 * S);
+      }
+      targetCtx.restore();
+    }
+
+    // Golden Border Frame
+    targetCtx.save();
+    targetCtx.strokeStyle = isAfterDrop ? 'rgba(255, 215, 0, 0.50)' : 'rgba(255, 255, 255, 0.22)';
+    targetCtx.lineWidth = 1.8 * S;
+    rrect(targetCtx, 16 * S, 16 * S, cw - 32 * S, ch - 32 * S, 20 * S);
+    targetCtx.stroke();
+    targetCtx.restore();
+
+    // Expanding Golden Shockwave right at 2027 drop!
+    if (t >= dropSec && t < dropSec + 0.55) {
+      const fl = 1 - (t - dropSec) / 0.55;
+      targetCtx.save();
+      targetCtx.fillStyle = 'rgba(255, 242, 200, ' + (fl * 0.26).toFixed(2) + ')';
+      targetCtx.fillRect(0, 0, cw, ch);
+      targetCtx.strokeStyle = 'rgba(255, 215, 0, ' + (fl * 0.85).toFixed(2) + ')';
+      targetCtx.lineWidth = 4 * S;
+      targetCtx.beginPath();
+      targetCtx.arc(cw * 0.5, 205 * S, (1 - fl) * cw * 0.95, 0, Math.PI * 2);
+      targetCtx.stroke();
+      targetCtx.restore();
+    }
+
+    // =======================================================================
+    // 5) 365/365 -> 1/365 & ROLLING 202[6->7] TYPOGRAPHY
+    // =======================================================================
+    const baseY = 195 * S;
+    const digitFont = '900 ' + Math.round(74 * S) + 'px "Arial Black", Impact, system-ui, sans-serif';
+
+    const creepEnd = dropSec * 0.62;
+    let rollP = 0;
+    if (t < creepEnd) rollP = 0.08 + (t / Math.max(0.1, creepEnd)) * 0.24;
+    else if (t < dropSec) {
+      const u = (t - creepEnd) / Math.max(0.1, dropSec - creepEnd);
+      rollP = 0.32 + (u * u * (3 - 2 * u)) * 0.68;
+    } else rollP = 1.0;
+
+    targetCtx.save();
+    targetCtx.textBaseline = 'middle';
+
+    function drawCrisp(txt, x, y, fill, align, strokeW) {
+      targetCtx.textAlign = align || 'center';
+      targetCtx.lineJoin = 'round';
+      targetCtx.lineWidth = (strokeW || 5) * S;
+      targetCtx.strokeStyle = 'rgba(0, 0, 0, 0.74)';
+      targetCtx.strokeText(txt, x, y);
+      targetCtx.fillStyle = fill || '#ffffff';
+      targetCtx.fillText(txt, x, y);
+    }
+
+    const shPos = ((t * 140) % (cw * 1.4)) - cw * 0.2;
+    const goldShimmer = targetCtx.createLinearGradient(shPos - 110 * S, baseY - 30 * S, shPos + 110 * S, baseY + 30 * S);
+    goldShimmer.addColorStop(0, '#ffffff');
+    goldShimmer.addColorStop(0.45, '#ffd700');
+    goldShimmer.addColorStop(0.65, '#fff6cc');
+    goldShimmer.addColorStop(1, '#ffffff');
+    const numFill = isAfterDrop ? goldShimmer : '#ffffff';
+
+    targetCtx.font = digitFont;
+    const w202 = targetCtx.measureText('202').width;
+    const wLast = targetCtx.measureText('7').width;
+    const gapD = 4 * S;
+    const numLeftX = (cw - (w202 + gapD + wLast)) * 0.5;
+
+    targetCtx.font = '800 ' + Math.round(18 * S) + 'px system-ui, -apple-system, sans-serif';
+    drawCrisp(isAfterDrop ? '1/365' : '365/365', numLeftX + 44 * S, baseY - 48 * S, isAfterDrop ? '#ffd700' : '#ffffff', 'center', 4.5);
+
+    targetCtx.font = digitFont;
+    drawCrisp('202', numLeftX, baseY, numFill, 'left', 5.5);
+
+    const slotX = numLeftX + w202 + gapD + wLast * 0.5;
+    const stepDist = 86 * S;
+    const y6 = baseY - rollP * stepDist;
+    const y7 = baseY + (1 - rollP) * stepDist;
+
+    if (rollP < 0.99) {
+      targetCtx.save();
+      targetCtx.globalAlpha = Math.max(0, 1 - Math.max(0, (rollP - 0.55) / 0.45));
+      drawCrisp('6', slotX, y6, '#ffffff', 'center', 5.5);
+      targetCtx.restore();
+    }
+    targetCtx.save();
+    targetCtx.globalAlpha = Math.min(1, 0.72 + rollP * 0.28);
+    const popSc = (t >= dropSec && t < dropSec + 0.38) ? (1 + 0.14 * Math.sin(((t - dropSec) / 0.38) * Math.PI)) : 1;
+    targetCtx.translate(slotX, y7);
+    targetCtx.scale(popSc, popSc);
+    drawCrisp('7', 0, 0, numFill, 'center', 5.5);
+    targetCtx.restore();
+
+    const subTxt = subLineInp.value.trim();
+    if (subTxt) {
+      targetCtx.font = '800 ' + Math.round(18 * S) + 'px system-ui, "Noto Sans Devanagari", sans-serif';
+      drawCrisp(subTxt, numLeftX + w202 * 0.56, baseY + 46 * S, '#ffffff', 'center', 4.2);
+    }
+
+    const wishStr = wishLineInp.value.trim();
+    const wishStart = Math.max(1.0, dropSec - Math.min(2.4, totalDur * 0.18));
+    if (wishStr && t >= wishStart) {
+      const chars = Array.from(wishStr);
+      const frac = Math.min(1, (t - wishStart) / Math.max(1.0, dropSec - wishStart + 0.2));
+      const typed = chars.slice(0, Math.max(1, Math.floor(frac * chars.length))).join('');
+      let wf = 23 * S;
+      targetCtx.font = '700 ' + Math.round(wf) + 'px Georgia, "Noto Sans Devanagari", serif';
+      while (targetCtx.measureText(wishStr).width > cw - 52 * S && wf > 14 * S) {
+        wf -= 1.5 * S;
+        targetCtx.font = '700 ' + Math.round(wf) + 'px Georgia, "Noto Sans Devanagari", serif';
+      }
+      drawCrisp(typed, cw * 0.5, baseY + 90 * S, '#fff8dc', 'center', 4.2);
+    }
+
+    // =======================================================================
+    // 6) ADJUSTABLE CUSTOM SHAYARI BOX (Freely Movable Anywhere on Screen!)
+    // =======================================================================
+    const shayariRaw = shayariInp.value.trim();
+    if (shayariRaw) {
+      const cxSh = shayariX * cw;
+      const cySh = shayariY * ch;
+      const maxBoxW = cw * 0.86;
+      const fs = shayariSize * S;
+      const lh = fs * 1.48;
+
+      targetCtx.font = '700 ' + Math.round(fs) + 'px system-ui, -apple-system, "Noto Sans Devanagari", sans-serif';
+      const shLines = wrapShayariMultiline(targetCtx, shayariRaw, maxBoxW - 38 * S);
+
+      let widest = 120 * S;
+      shLines.forEach(ln => { widest = Math.max(widest, targetCtx.measureText(ln).width); });
+      const boxW = Math.min(maxBoxW, widest + 42 * S);
+      const boxH = shLines.length * lh + 26 * S;
+      const bx = Math.max(20 * S, Math.min(cw - boxW - 20 * S, cxSh - boxW * 0.5));
+      const by = Math.max(24 * S, Math.min(ch - boxH - 24 * S, cySh - boxH * 0.5));
+      const midX = bx + boxW * 0.5;
+
+      // Gentle entrance alpha for Shayari
+      const shAlpha = Math.min(1, Math.max(0.15, (t - 0.3) / 0.8));
+      targetCtx.save();
+      targetCtx.globalAlpha = shAlpha;
+
+      if (shayariBoxStyle === 'glass') {
+        targetCtx.fillStyle = 'rgba(10, 5, 22, 0.58)';
+        targetCtx.strokeStyle = 'rgba(255, 215, 0, 0.42)';
+        targetCtx.lineWidth = 1.6 * S;
+        rrect(targetCtx, bx, by, boxW, boxH, 16 * S);
+        targetCtx.fill();
+        targetCtx.stroke();
+      } else if (shayariBoxStyle === 'gold') {
+        targetCtx.fillStyle = 'rgba(22, 8, 28, 0.48)';
+        const gb = targetCtx.createLinearGradient(bx, by, bx + boxW, by + boxH);
+        gb.addColorStop(0, '#ffd700'); gb.addColorStop(0.5, '#ff85b3'); gb.addColorStop(1, '#ffd700');
+        targetCtx.strokeStyle = gb;
+        targetCtx.lineWidth = 2.6 * S;
+        rrect(targetCtx, bx, by, boxW, boxH, 18 * S);
+        targetCtx.fill();
+        targetCtx.stroke();
+      }
+
+      // Highlight dashed guide ONLY on live preview when user is actively in Shayari Drag Mode (never in exports!)
+      if (!useHiRes && !isRecording && !isFullScreen && dragTarget === 'shayari') {
+        targetCtx.save();
+        targetCtx.strokeStyle = 'rgba(0, 229, 255, 0.80)';
+        targetCtx.lineWidth = 1.5 * S;
+        targetCtx.setLineDash([5 * S, 4 * S]);
+        rrect(targetCtx, bx - 4 * S, by - 4 * S, boxW + 8 * S, boxH + 8 * S, 18 * S);
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
+      const startY = by + (boxH - (shLines.length - 1) * lh) * 0.5;
+      for (let i = 0; i < shLines.length; i++) {
+        if (shLines[i]) {
+          drawCrisp(shLines[i], midX, startY + i * lh, shayariColor, 'center', shayariBoxStyle === 'plain' ? 4.8 : 3.6);
+        }
+      }
+      targetCtx.restore();
+    }
+
+    // Optional User Name Signature + Beat Visualizer Wave
+    const nm = nameLineInp.value.trim();
+    if (nm) {
+      targetCtx.font = '800 ' + Math.round(21 * S) + 'px system-ui, "Noto Sans Devanagari", sans-serif';
+      drawCrisp('✦  ' + nm + '  ✦', cw * 0.5, ch - (showBeatWave ? 86 : 48) * S, '#ffd700', 'center', 4.2);
+    }
+
+    if (showBeatWave) {
+      const bc = 22, bw = 5 * S, bgp = 4.5 * S;
+      const totW = bc * (bw + bgp) - bgp;
+      const bx0 = (cw - totW) * 0.5;
+      const by = ch - 44 * S;
+      for (let i = 0; i < bc; i++) {
+        const val = (bins[Math.floor((i / bc) * 18)] || 42) / 255;
+        const bh = Math.max(5 * S, val * 28 * S);
+        const bx = bx0 + i * (bw + bgp);
+        const bgd = targetCtx.createLinearGradient(bx, by - bh * 0.5, bx, by + bh * 0.5);
+        bgd.addColorStop(0, '#ffd700'); bgd.addColorStop(1, '#ff2e88');
+        targetCtx.fillStyle = bgd;
+        rrect(targetCtx, bx, by - bh * 0.5, bw, bh, 3 * S);
+        targetCtx.fill();
+      }
+    }
+
+    targetCtx.restore();
+
+    // 7. CINEMATIC VIDEO FADE-IN & FADE-OUT OVERLAY
+    if (enableFades) {
+      const fIn = Math.min(1.2, totalDur * 0.14);
+      const fOut = Math.min(1.6, totalDur * 0.18);
+      let darkCover = 0;
+      if (t < fIn) darkCover = Math.pow(1 - t / fIn, 1.8);
+      else if (totalDur - t < fOut) darkCover = Math.pow(1 - Math.max(0, (totalDur - t) / fOut), 1.8);
+      if (darkCover > 0.005) {
+        targetCtx.fillStyle = 'rgba(0, 0, 0, ' + Math.min(1, darkCover).toFixed(3) + ')';
+        targetCtx.fillRect(0, 0, cw, ch);
+      }
+    }
+  }
+
+  // =========================================================================
+  // 8) MAIN ANIMATION LOOP (Draws Preview OR True 1080p/2K/4K Export Canvas!)
+  // =========================================================================
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    if (isOfflineExporting) return; // Completely pause live preview loop during FFmpeg export to prevent mobile crash!
+    if (!lastTickTs) lastTickTs = ts;
+    const delta = (ts - lastTickTs) / 1000;
+    if (delta < 0.030) return;
+    lastTickTs = ts;
+
+    if (isRecording) {
+      // Exact wall-clock sync during recording so video & audio NEVER drift!
+      playTime = Math.min(totalDur, Math.max(0, (performance.now() - recStartPerf) / 1000));
+      timeScrub.value = playTime.toFixed(2);
+      curSecTxt.textContent = playTime.toFixed(1).padStart(4, '0') + 's';
+    } else if (!userScrubbing) {
+      playTime += Math.min(0.06, delta);
+      if (playTime >= totalDur) {
+        playTime = 0;
+        if (isPlayingAudio) startAudio(0, true);
+      }
+      timeScrub.value = playTime.toFixed(2);
+      curSecTxt.textContent = playTime.toFixed(1).padStart(4, '0') + 's';
+    }
+
+    applyLiveAudioEnvelope(playTime);
+
+    if (isRecording && exportCvs && exportCtx) {
+      // Render genuine 720p / 1080p / 2K / 4K frame directly onto the recording canvas!
+      paintFrame(exportCtx, exportCvs.width, exportCvs.height, playTime, true);
+      // Mirror quickly onto preview so user sees exact live recording progress
+      ctx.drawImage(exportCvs, 0, 0, W, H);
+    } else {
+      paintFrame(ctx, W, H, playTime, false);
+    }
+
+    if (isFullScreen) fsCtx.drawImage(canvas, 0, 0);
+  }
+
+  // =========================================================================
+  // 9) BUTTONS, QUALITY SELECTOR & EXPORT LOGIC (720p / 1080p / 2K / 4K!)
+  // =========================================================================
+  document.querySelectorAll('.m-btn').forEach(b => {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.m-btn').forEach(el => el.classList.remove('active'));
+      b.classList.add('active');
+      mode = b.dataset.m;
+    });
+  });
+
+  document.querySelectorAll('.vfx-btn').forEach(b => {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.vfx-btn').forEach(el => el.classList.remove('active'));
+      b.classList.add('active');
+      sparkVfxMode = b.dataset.vfx || 'timevortex';
+    });
+  });
+
+  document.querySelectorAll('.q-btn').forEach(b => {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.q-btn').forEach(el => el.classList.remove('active'));
+      b.classList.add('active');
+      qualityKey = b.dataset.q;
+      refreshLabels();
+      if (qualityKey === '4k') {
+        setStatus('⚡ 4K (2160×3840) चुना गया — फ़ोटो पोस्टर हर डिवाइस पर तुरंत बनेगा; 4K वीडियो तेज़ फ़ोन/PC Chrome में सबसे स्मूद बनता है।');
+      } else if (qualityKey === '2k') {
+        setStatus('✨ 2K QHD (1440×2560) चुना गया — अल्ट्रा शार्प क्वालिटी!');
+      }
+    });
+  });
+
+  document.querySelectorAll('.dp-btn').forEach(b => {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.dp-btn').forEach(el => el.classList.remove('active'));
+      b.classList.add('active');
+      if (b.id === 'fullSongBtn' && audioSourceMode !== 'builtin') {
+        trimStart = 0; trimEnd = fullSongDur;
+        trimStartRng.value = '0'; trimEndRng.value = fullSongDur.toFixed(1);
+        trimStartLbl.textContent = '0.0s'; trimEndLbl.textContent = fullSongDur.toFixed(1) + 's';
+        applyDuration(fullSongDur);
+      } else {
+        const s = parseFloat(b.dataset.sec) || 15;
+        if (audioSourceMode !== 'builtin') {
+          trimStart = 0;
+          trimEnd = Math.min(fullSongDur, s);
+          trimStartRng.value = '0'; trimEndRng.value = trimEnd.toFixed(1);
+          trimStartLbl.textContent = '0.0s'; trimEndLbl.textContent = trimEnd.toFixed(1) + 's';
+          applyDuration(trimEnd);
+        } else {
+          applyDuration(s);
+        }
+      }
+      playTime = 0;
+      if (isPlayingAudio) startAudio(0, true);
+    });
+  });
+
+  fadeChk.addEventListener('change', function () { enableFades = this.checked; });
+  ultraFwChk.addEventListener('change', function () { ultraFireworks = this.checked; rebuildChoreography(); });
+  beatBarChk.addEventListener('change', function () { showBeatWave = this.checked; });
+
+  timeScrub.addEventListener('pointerdown', function () { userScrubbing = true; });
+  timeScrub.addEventListener('input', function () {
+    playTime = parseFloat(this.value) || 0;
+    curSecTxt.textContent = playTime.toFixed(1).padStart(4, '0') + 's';
+  });
+  timeScrub.addEventListener('pointerup', function () {
+    userScrubbing = false;
+    if (isPlayingAudio) startAudio(playTime, true);
+  });
+
+  playBtn.addEventListener('click', function () {
+    if (isRecording) return;
+    if (isPlayingAudio) stopAudio();
+    else { playTime = 0; startAudio(0, true); }
+  });
+
+  function openFS() {
+    isFullScreen = true;
+    fsBox.classList.add('open');
+    playTime = 0;
+    startAudio(0, true);
+  }
+  function closeFS() {
+    isFullScreen = false;
+    fsBox.classList.remove('open');
+    stopAudio();
+  }
+  fsBtn.addEventListener('click', openFS);
+  fsBtn2.addEventListener('click', openFS);
+  fsCloseBtn.addEventListener('click', closeFS);
+
+  function slug() {
+    return (nameLineInp.value.trim() || 'new_year_2027').replace(/[^\w\u0900-\u097F]+/g, '_').slice(0, 22) + '_' + qualityKey + '_' + Math.round(totalDur) + 's';
+  }
+
+  function showResult(type, blob, ext, heading, exactDurSec, extraInfo) {
+    stopAudio(); // Ensure background preview song NEVER keeps playing!
+    if (latestUrl) URL.revokeObjectURL(latestUrl);
+    latestBlob = blob;
+    latestMime = blob.type || (type === 'video' ? 'video/mp4' : 'image/png');
+    latestUrl = URL.createObjectURL(blob);
+    latestName = slug() + '.' + ext;
+
+    modalHead.textContent = heading;
+    dlLink.href = latestUrl;
+    dlLink.download = latestName;
+
+    if (type === 'video') {
+      const mb = (blob.size / (1024 * 1024)).toFixed(2);
+      const secDisp = (exactDurSec || totalDur);
+      outDurMeta.style.display = 'block';
+      outDurMeta.textContent = '⏱️ ' + fmtClock(secDisp) + ' (' + secDisp.toFixed(1) + 's)' + (extraInfo ? ' • ' + extraInfo : '') + ' • ' + mb + ' MB • ' + ext.toUpperCase();
+      outImg.style.display = 'none';
+      outVid.style.display = 'block';
+      outVid.muted = false;
+      outVid.volume = 1.0;
+      outVid.src = latestUrl;
+      outVid.load();
+      outVid.play().catch(() => {});
+    } else {
+      outDurMeta.style.display = 'none';
+      outVid.pause();
+      outVid.style.display = 'none';
+      outImg.style.display = 'block';
+      outImg.src = latestUrl;
+    }
+    outModal.classList.add('open');
+  }
+
+  // Stop modal video audio as soon as user taps Download or switches tab/app!
+  dlLink.addEventListener('click', function () {
+    try { outVid.pause(); } catch (e) {}
+    stopAudio();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && !isRecording && !isOfflineExporting) {
+      try { outVid.pause(); } catch (e) {}
+      stopAudio();
+    }
+  });
+
+  // =========================================================================
+  // PURE-JS WEBM EBML DURATION HEADER PATCHER (Fixes Chrome's 0.3s / 0:00 Bug!)
+  // =========================================================================
+  // Chrome's MediaRecorder writes WebM without an EBML Info -> Duration (0x4489)
+  // element, causing Android Gallery & media players to display 0.3s or 0:00.
+  // This binary patcher safely injects/updates the exact Duration (Float64 BE)
+  // inside Segment -> Info (using 53-bit safe arithmetic, zero 32-bit overflow!).
+  async function patchWebmDuration(blob, durationMs) {
+    try {
+      if (!blob || !durationMs || durationMs <= 0) return blob;
+      const buf = await blob.arrayBuffer();
+      const data = new Uint8Array(buf);
+      const n = data.length;
+      // Verify EBML magic signature (1A 45 DF A3)
+      if (n < 24 || data[0] !== 0x1A || data[1] !== 0x45 || data[2] !== 0xDF || data[3] !== 0xA3) {
+        return blob;
+      }
+
+      function readVint(arr, pos, isId) {
+        if (pos >= arr.length) return null;
+        const first = arr[pos];
+        let len = 1, mask = 0x80;
+        while (len <= 8 && (first & mask) === 0) {
+          mask >>= 1;
+          len++;
+        }
+        if (len > 8 || pos + len > arr.length) return null;
+        let val = isId ? first : (first & (mask - 1));
+        let allOnes = !isId && ((first & (mask - 1)) === (mask - 1));
+        for (let i = 1; i < len; i++) {
+          const b = arr[pos + i];
+          val = val * 256 + b;
+          if (b !== 0xFF) allOnes = false;
+        }
+        return { val, len, unknown: allOnes };
+      }
+
+      function encodeVintSize(val, minLen) {
+        let len = minLen || 1;
+        while (len < 8 && val >= Math.pow(2, 7 * len) - 1) len++;
+        const out = new Uint8Array(len);
+        let v = Math.floor(val);
+        for (let i = len - 1; i >= 0; i--) {
+          out[i] = v % 256;
+          v = Math.floor(v / 256);
+        }
+        out[0] |= (0x80 >> (len - 1));
+        return out;
+      }
+
+      // 1. Skip EBML Header
+      const ebmlId = readVint(data, 0, true);
+      if (!ebmlId) return blob;
+      const ebmlSz = readVint(data, ebmlId.len, false);
+      if (!ebmlSz || ebmlSz.unknown) return blob;
+      let pos = ebmlId.len + ebmlSz.len + ebmlSz.val;
+
+      // 2. Locate Segment (0x18538067)
+      let segPos = -1, segIdLen = 0, segSz = null;
+      while (pos < n - 4) {
+        const id = readVint(data, pos, true);
+        if (!id) break;
+        const sz = readVint(data, pos + id.len, false);
+        if (!sz) break;
+        if (id.val === 0x18538067) {
+          segPos = pos; segIdLen = id.len; segSz = sz;
+          break;
+        }
+        if (sz.unknown) break;
+        pos += id.len + sz.len + sz.val;
+      }
+      if (segPos === -1) return blob;
+
+      const segDataStart = segPos + segIdLen + segSz.len;
+      const segDataEnd = segSz.unknown ? n : Math.min(n, segDataStart + segSz.val);
+
+      // 3. Locate Info (0x1549A966) inside Segment
+      let p = segDataStart;
+      let infoPos = -1, infoIdLen = 0, infoSz = null;
+      while (p < segDataEnd - 4) {
+        const id = readVint(data, p, true);
+        if (!id) break;
+        const sz = readVint(data, p + id.len, false);
+        if (!sz) break;
+        if (id.val === 0x1549A966) {
+          infoPos = p; infoIdLen = id.len; infoSz = sz;
+          break;
+        }
+        if (sz.unknown) break;
+        p += id.len + sz.len + sz.val;
+      }
+      if (infoPos === -1 || infoSz.unknown) return blob;
+
+      const infoDataStart = infoPos + infoIdLen + infoSz.len;
+      const infoDataEnd = Math.min(n, infoDataStart + infoSz.val);
+
+      // 4. Scan Info children for TimecodeScale (0x2AD7B1) & existing Duration (0x4489)
+      let timecodeScale = 1000000;
+      let durValPos = -1, durValLen = 0;
+      let q = infoDataStart;
+      while (q < infoDataEnd) {
+        const cid = readVint(data, q, true);
+        if (!cid) break;
+        const csz = readVint(data, q + cid.len, false);
+        if (!csz || csz.unknown) break;
+        const vStart = q + cid.len + csz.len;
+        if (cid.val === 0x2AD7B1 && csz.val >= 1 && csz.val <= 8) {
+          let ts = 0;
+          for (let k = 0; k < csz.val; k++) ts = ts * 256 + data[vStart + k];
+          if (ts > 0) timecodeScale = ts;
+        } else if (cid.val === 0x4489) {
+          durValPos = vStart;
+          durValLen = csz.val;
+        }
+        q = vStart + csz.val;
+      }
+
+      const durInScale = (durationMs * 1000000) / timecodeScale;
+
+      // Case A: Duration element already exists -> update in-place!
+      if (durValPos !== -1 && (durValLen === 4 || durValLen === 8)) {
+        const copy = new Uint8Array(data);
+        const dv = new DataView(copy.buffer);
+        if (durValLen === 8) dv.setFloat64(durValPos, durInScale, false);
+        else dv.setFloat32(durValPos, durInScale, false);
+        return new Blob([copy], { type: blob.type || 'video/webm' });
+      }
+
+      // Case B: Insert 11-byte Duration element [0x44, 0x89, 0x88, Float64BE] into Info!
+      const durEl = new Uint8Array(11);
+      durEl[0] = 0x44; durEl[1] = 0x89; durEl[2] = 0x88;
+      new DataView(durEl.buffer).setFloat64(3, durInScale, false);
+
+      const newInfoVal = infoSz.val + durEl.length;
+      const newInfoVint = encodeVintSize(newInfoVal, infoSz.len);
+      const sizeDelta = (newInfoVint.length - infoSz.len) + durEl.length;
+
+      // Rebuild file bytes cleanly
+      let headSlice = data.subarray(0, infoPos + infoIdLen);
+      if (!segSz.unknown) {
+        const newSegVint = encodeVintSize(segSz.val + sizeDelta, segSz.len);
+        const updatedHead = new Uint8Array(headSlice.length + (newSegVint.length - segSz.len));
+        updatedHead.set(data.subarray(0, segPos + segIdLen), 0);
+        updatedHead.set(newSegVint, segPos + segIdLen);
+        updatedHead.set(data.subarray(segPos + segIdLen + segSz.len, infoPos + infoIdLen), segPos + segIdLen + newSegVint.length);
+        headSlice = updatedHead;
+      }
+
+      return new Blob([
+        headSlice,
+        newInfoVint,
+        data.subarray(infoDataStart, infoDataEnd),
+        durEl,
+        data.subarray(infoDataEnd)
+      ], { type: blob.type || 'video/webm' });
+    } catch (e) {
+      return blob;
+    }
+  }
+
+  // Export HD / 2K / 4K PNG Poster!
+  savePngBtn.addEventListener('click', function () {
+    const q = QUALITIES[qualityKey];
+    setStatus('🖼️ ' + q.label + ' (' + q.w + '×' + q.h + ') पोस्टर बन रहा है...');
+    const prevFade = enableFades;
+    enableFades = false;
+
+    const hd = document.createElement('canvas');
+    hd.width = q.w; hd.height = q.h;
+    const hctx = hd.getContext('2d');
+    const snapT = (playTime >= dropSec && playTime < totalDur - 1.5) ? playTime : (dropSec + 0.55);
+    paintFrame(hctx, q.w, q.h, snapT, true);
+    enableFades = prevFade;
+
+    if (hd.toBlob) {
+      hd.toBlob(function (blob) {
+        if (blob) {
+          showResult('image', blob, 'png', '🖼️ आपका ' + q.label + ' (' + q.w + '×' + q.h + ') पोस्टर तैयार है!');
+          setStatus('✅ ' + q.label + ' पोस्टर तैयार है — नीचे से डाउनलोड करें!');
+        }
+      }, 'image/png', 1.0);
+    }
+  });
+
+  // Export Synced WAV Audio (Works for Built-in, MP3 & Decoded Video Audio!)
+  saveWavBtn.addEventListener('click', async function () {
+    try {
+      await ensureAudio();
+      if (audioSourceMode === 'videoEl') {
+        setStatus('ℹ️ इस वीडियो का ऑडियो सीधे रील वीडियो के साथ सेव होगा। अलग WAV के लिए MP3 या मानक MP4 चुनें।');
+        return;
+      }
+      const buf = (audioSourceMode === 'buffer' && customAudioBuf) ? customAudioBuf : buildFestiveLoopBuffer();
+      const wb = audioBufToWav(buf, audioSourceMode === 'buffer' ? trimStart : 0, totalDur, audioSourceMode === 'builtin');
+      const u = URL.createObjectURL(wb);
+      const a = document.createElement('a');
+      a.href = u;
+      a.download = slug() + '_audio.wav';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 6000);
+      setStatus('🎵 फेड-इन/आउट के साथ ऑडियो (WAV) सेव हो गया!');
+    } catch (e) {
+      setStatus('⚠️ ऑडियो बनाने में समस्या आई।', true);
+    }
+  });
+
+  // Engine Selector Buttons
+  document.querySelectorAll('.e-btn').forEach(b => {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.e-btn').forEach(el => el.classList.remove('active'));
+      b.classList.add('active');
+      exportEngine = b.dataset.eng;
+      refreshLabels();
+    });
+  });
+
+  cancelExportBtn.addEventListener('click', function () {
+    if (!isRecording && !isOfflineExporting) return;
+    cancelExportFlag = true;
+    cancelExportBtn.disabled = true;
+    setStatus('⏹️ एक्सपोर्ट रोका जा रहा है...');
+  });
+
+  function sleep(ms) {
+    return new Promise(r => setTimeout(r, ms));
+  }
+
+  function releaseExportCanvas() {
+    if (exportCvs) {
+      try {
+        if (exportCvs.parentNode) exportCvs.parentNode.removeChild(exportCvs);
+        exportCvs.width = 1;
+        exportCvs.height = 1;
+      } catch (e) {}
+      exportCvs = null;
+      exportCtx = null;
+    }
+  }
+
+  function resetRecUI() {
+    isRecording = false;
+    isOfflineExporting = false;
+    cancelExportFlag = false;
+    releaseExportCanvas();
+    exportVidBtn.disabled = false;
+    playBtn.disabled = false;
+    cancelExportBtn.classList.remove('show');
+    cancelExportBtn.disabled = false;
+    liveDot.classList.remove('rec');
+    recTag.classList.remove('show');
+    progBg.classList.remove('show');
+    refreshLabels();
+  }
+
+  // =========================================================================
+  // PURE-JS ISO-BMFF MP4 FASTSTART MUXER (Exact Timestamps -> ZERO Mid-Video Freeze!)
+  // Writes standard ftyp + moov (faststart!) + mdat with exact stts/ctts/stss/avcC/esds.
+  // =========================================================================
+  function buildMp4Blob(opts) {
+    const vChunks = opts.videoChunks; // Array of { data: Uint8Array, key: bool, ts: number (us) }
+    const aChunks = opts.audioChunks || []; // Array of { data: Uint8Array }
+    const width = opts.width;
+    const height = opts.height;
+    const fps = opts.fps;
+    const vDesc = opts.videoDescription; // Uint8Array (AVCDecoderConfigurationRecord)
+    const aRate = opts.audioSampleRate || 44100;
+    const aCh = opts.audioChannels || 2;
+    const aCodec = opts.audioCodec || 'aac'; // 'aac' | 'opus'
+    const aFrameSamples = opts.audioFrameSamples || (aCodec === 'opus' ? 960 : 1024);
+    const aDesc = opts.audioDescription || null;
+    const hasAudio = aChunks.length > 0;
+
+    function concatU8(arrs) {
+      let tot = 0;
+      for (let i = 0; i < arrs.length; i++) tot += arrs[i].byteLength;
+      const out = new Uint8Array(tot);
+      let p = 0;
+      for (let i = 0; i < arrs.length; i++) {
+        out.set(arrs[i], p);
+        p += arrs[i].byteLength;
+      }
+      return out;
+    }
+    function strBytes(s) {
+      const a = new Uint8Array(s.length);
+      for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+      return a;
+    }
+    function u32(v) {
+      const b = new Uint8Array(4);
+      new DataView(b.buffer).setUint32(0, v >>> 0, false);
+      return b;
+    }
+    function u16(v) {
+      const b = new Uint8Array(2);
+      new DataView(b.buffer).setUint16(0, v & 0xFFFF, false);
+      return b;
+    }
+    function box(type, parts) {
+      const body = concatU8(parts);
+      return concatU8([u32(8 + body.byteLength), strBytes(type), body]);
+    }
+    function fullBox(type, ver, flags, parts) {
+      const hdr = new Uint8Array([ver & 0xFF, (flags >> 16) & 0xFF, (flags >> 8) & 0xFF, flags & 0xFF]);
+      return box(type, [hdr, ...parts]);
+    }
+    function makeAacAsc(sr, ch) {
+      const table = [96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350];
+      let srIdx = table.indexOf(sr);
+      if (srIdx === -1) srIdx = 4; // 44100
+      const objType = 2; // AAC-LC
+      return new Uint8Array([(objType << 3) | (srIdx >> 1), ((srIdx & 1) << 7) | (ch << 3)]);
+    }
+    function makeEsds(asc) {
+      const sl = new Uint8Array([0x06, 0x01, 0x02]);
+      const dsi = concatU8([new Uint8Array([0x05, asc.byteLength]), asc]);
+      const dcdBody = concatU8([new Uint8Array([0x40, 0x15, 0x00, 0x00, 0x00]), u32(192000), u32(192000), dsi]);
+      const dcd = concatU8([new Uint8Array([0x04, dcdBody.byteLength]), dcdBody]);
+      const esBody = concatU8([new Uint8Array([0x00, 0x02, 0x00]), dcd, sl]);
+      const es = concatU8([new Uint8Array([0x03, esBody.byteLength]), esBody]);
+      return fullBox('esds', 0, 0, [es]);
+    }
+
+    const vTimescale = 90000;
+    const frameDelta = Math.round(vTimescale / fps);
+    const vDurTicks = vChunks.length * frameDelta;
+    const vDurMs = Math.round((vDurTicks / vTimescale) * 1000);
+    const aDurSamples = aChunks.length * aFrameSamples;
+    const aDurMs = hasAudio ? Math.round((aDurSamples / aRate) * 1000) : 0;
+    const movieDurMs = Math.max(vDurMs, aDurMs);
+
+    // Detect if encoder emitted out-of-order B-frames -> build ctts automatically if needed!
+    let hasBFrames = false;
+    let minDiff = 0;
+    const rawCtts = new Int32Array(vChunks.length);
+    for (let i = 0; i < vChunks.length; i++) {
+      const ptsTicks = Math.round((vChunks[i].ts / 1000000) * vTimescale);
+      const dtsTicks = i * frameDelta;
+      const diff = ptsTicks - dtsTicks;
+      rawCtts[i] = diff;
+      if (i > 0 && vChunks[i].ts < vChunks[i - 1].ts) hasBFrames = true;
+      if (diff < minDiff) minDiff = diff;
+    }
+
+    const mat = concatU8([u32(0x00010000), u32(0), u32(0), u32(0), u32(0x00010000), u32(0), u32(0), u32(0), u32(0x40000000)]);
+    const dinf = box('dinf', [fullBox('dref', 0, 0, [u32(1), fullBox('url ', 0, 1, [])])]);
+
+    const keyIndices = [];
+    for (let i = 0; i < vChunks.length; i++) {
+      if (vChunks[i].key || i === 0) keyIndices.push(i + 1);
+    }
+
+    const vSizesBuf = new Uint8Array(vChunks.length * 4);
+    const vSizesDv = new DataView(vSizesBuf.buffer);
+    for (let i = 0; i < vChunks.length; i++) vSizesDv.setUint32(i * 4, vChunks[i].data.byteLength, false);
+
+    const aSizesBuf = new Uint8Array(aChunks.length * 4);
+    const aSizesDv = new DataView(aSizesBuf.buffer);
+    for (let i = 0; i < aChunks.length; i++) aSizesDv.setUint32(i * 4, aChunks[i].data.byteLength, false);
+
+    const stssParts = [u32(keyIndices.length)];
+    for (let i = 0; i < keyIndices.length; i++) stssParts.push(u32(keyIndices[i]));
+
+    let cttsBox = null;
+    if (hasBFrames) {
+      const cttsBuf = new Uint8Array(vChunks.length * 8);
+      const cdv = new DataView(cttsBuf.buffer);
+      const shift = minDiff < 0 ? -minDiff : 0;
+      for (let i = 0; i < vChunks.length; i++) {
+        cdv.setUint32(i * 8, 1, false);
+        cdv.setUint32(i * 8 + 4, Math.max(0, rawCtts[i] + shift), false);
+      }
+      cttsBox = fullBox('ctts', 0, 0, [u32(vChunks.length), cttsBuf]);
+    }
+
+    function buildMoov(vOffs, aOffs) {
+      const mvhd = fullBox('mvhd', 0, 0, [
+        u32(0), u32(0), u32(1000), u32(movieDurMs),
+        u32(0x00010000), u16(0x0100), new Uint8Array(10),
+        mat, new Uint8Array(24), u32(hasAudio ? 3 : 2)
+      ]);
+
+      const tkhdV = fullBox('tkhd', 0, 3, [
+        u32(0), u32(0), u32(1), u32(0), u32(vDurMs),
+        new Uint8Array(8), u16(0), u16(0), u16(0), u16(0),
+        mat, u32(width << 16), u32(height << 16)
+      ]);
+      const mdhdV = fullBox('mdhd', 0, 0, [u32(0), u32(0), u32(vTimescale), u32(vDurTicks), u16(0x55C4), u16(0)]);
+      const hdlrV = fullBox('hdlr', 0, 0, [u32(0), strBytes('vide'), new Uint8Array(12), strBytes('VideoHandler\0')]);
+      const vmhd = fullBox('vmhd', 0, 1, [new Uint8Array(8)]);
+      const avc1 = box('avc1', [
+        new Uint8Array(6), u16(1), new Uint8Array(16),
+        u16(width), u16(height), u32(0x00480000), u32(0x00480000),
+        u32(0), u16(1), new Uint8Array(32), u16(0x0018), u16(0xFFFF),
+        box('avcC', [vDesc])
+      ]);
+      const stsdV = fullBox('stsd', 0, 0, [u32(1), avc1]);
+      const sttsV = fullBox('stts', 0, 0, [u32(1), u32(vChunks.length), u32(frameDelta)]);
+      const stssV = fullBox('stss', 0, 0, stssParts);
+      const stscV = fullBox('stsc', 0, 0, [u32(1), u32(1), u32(1), u32(1)]);
+      const stszV = fullBox('stsz', 0, 0, [u32(0), u32(vChunks.length), vSizesBuf]);
+
+      const vCoBuf = new Uint8Array(vOffs.length * 4);
+      const vCoDv = new DataView(vCoBuf.buffer);
+      for (let i = 0; i < vOffs.length; i++) vCoDv.setUint32(i * 4, vOffs[i], false);
+      const stcoV = fullBox('stco', 0, 0, [u32(vOffs.length), vCoBuf]);
+
+      const stblVParts = [stsdV, sttsV];
+      if (cttsBox) stblVParts.push(cttsBox);
+      stblVParts.push(stssV, stscV, stszV, stcoV);
+      const trakV = box('trak', [tkhdV, box('mdia', [mdhdV, hdlrV, box('minf', [vmhd, dinf, box('stbl', stblVParts)])])]);
+
+      const moovParts = [mvhd, trakV];
+      if (hasAudio) {
+        const tkhdA = fullBox('tkhd', 0, 3, [
+          u32(0), u32(0), u32(2), u32(0), u32(aDurMs),
+          new Uint8Array(8), u16(0), u16(0), u16(0x0100), u16(0),
+          mat, u32(0), u32(0)
+        ]);
+        const mdhdA = fullBox('mdhd', 0, 0, [u32(0), u32(0), u32(aRate), u32(aDurSamples), u16(0x55C4), u16(0)]);
+        const hdlrA = fullBox('hdlr', 0, 0, [u32(0), strBytes('soun'), new Uint8Array(12), strBytes('SoundHandler\0')]);
+        const smhd = fullBox('smhd', 0, 0, [new Uint8Array(4)]);
+        let audioSampleEntry;
+        if (aCodec === 'opus') {
+          const dOpsPayload = concatU8([new Uint8Array([0, aCh]), u16(312), u32(aRate), u16(0), new Uint8Array([0])]);
+          audioSampleEntry = box('Opus', [
+            new Uint8Array(6), u16(1), new Uint8Array(8),
+            u16(aCh), u16(16), u32(0), u32(aRate << 16),
+            box('dOps', [dOpsPayload])
+          ]);
+        } else {
+          const asc = (aDesc && aDesc.byteLength >= 2) ? aDesc : makeAacAsc(aRate, aCh);
+          audioSampleEntry = box('mp4a', [
+            new Uint8Array(6), u16(1), new Uint8Array(8),
+            u16(aCh), u16(16), u32(0), u32(aRate << 16),
+            makeEsds(asc)
+          ]);
+        }
+        const stsdA = fullBox('stsd', 0, 0, [u32(1), audioSampleEntry]);
+        const sttsA = fullBox('stts', 0, 0, [u32(1), u32(aChunks.length), u32(aFrameSamples)]);
+        const stscA = fullBox('stsc', 0, 0, [u32(1), u32(1), u32(1), u32(1)]);
+        const stszA = fullBox('stsz', 0, 0, [u32(0), u32(aChunks.length), aSizesBuf]);
+
+        const aCoBuf = new Uint8Array(aOffs.length * 4);
+        const aCoDv = new DataView(aCoBuf.buffer);
+        for (let i = 0; i < aOffs.length; i++) aCoDv.setUint32(i * 4, aOffs[i], false);
+        const stcoA = fullBox('stco', 0, 0, [u32(aOffs.length), aCoBuf]);
+
+        const trakA = box('trak', [tkhdA, box('mdia', [mdhdA, hdlrA, box('minf', [smhd, dinf, box('stbl', [stsdA, sttsA, stscA, stszA, stcoA])])])]);
+        moovParts.push(trakA);
+      }
+      return box('moov', moovParts);
+    }
+
+    const ftyp = box('ftyp', [strBytes('isom'), u32(512), strBytes('isomiso2avc1mp41')]);
+    const dummyMoov = buildMoov(new Uint32Array(vChunks.length), new Uint32Array(aChunks.length));
+    let curOff = ftyp.byteLength + dummyMoov.byteLength + 8;
+
+    const vOffs = new Uint32Array(vChunks.length);
+    let mdatPayloadSize = 0;
+    for (let i = 0; i < vChunks.length; i++) {
+      vOffs[i] = curOff;
+      curOff += vChunks[i].data.byteLength;
+      mdatPayloadSize += vChunks[i].data.byteLength;
+    }
+    const aOffs = new Uint32Array(aChunks.length);
+    for (let i = 0; i < aChunks.length; i++) {
+      aOffs[i] = curOff;
+      curOff += aChunks[i].data.byteLength;
+      mdatPayloadSize += aChunks[i].data.byteLength;
+    }
+
+    const realMoov = buildMoov(vOffs, aOffs);
+    const mdatHeader = concatU8([u32(8 + mdatPayloadSize), strBytes('mdat')]);
+
+    // Assemble directly as Blob parts (zero giant intermediate ArrayBuffer copy -> saves 50% RAM!)
+    const blobParts = [ftyp, realMoov, mdatHeader];
+    for (let i = 0; i < vChunks.length; i++) blobParts.push(vChunks[i].data);
+    for (let i = 0; i < aChunks.length; i++) blobParts.push(aChunks[i].data);
+    return new Blob(blobParts, { type: 'video/mp4' });
+  }
+
+  // =========================================================================
+  // WEBCODECS AAC-LC AUDIO ENCODER (44.1kHz Stereo 192kbps with Fade-In/Out!)
+  // =========================================================================
+  async function encodeAudioWithWebCodecs(codecKind) {
+    if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return null;
+    if (audioSourceMode === 'videoEl') return null;
+
+    initAudioNodesOnly();
+    const srcBuf = (audioSourceMode === 'buffer' && customAudioBuf) ? customAudioBuf : buildFestiveLoopBuffer();
+    if (!srcBuf) return null;
+
+    const kind = codecKind || 'aac';
+    const targetRate = (kind === 'opus') ? 48000 : 44100;
+    const frameSize = (kind === 'opus') ? 960 : 1024;
+    const cfg = (kind === 'opus')
+      ? { codec: 'opus', sampleRate: targetRate, numberOfChannels: 2, bitrate: 192000 }
+      : { codec: 'mp4a.40.2', sampleRate: targetRate, numberOfChannels: 2, bitrate: 192000 };
+
+    try {
+      const sup = await AudioEncoder.isConfigSupported(cfg);
+      if (!sup || !sup.supported) return null;
+    } catch (e) { return null; }
+
+    const totalOutSamples = Math.max(frameSize, Math.ceil(totalDur * targetRate));
+    const loopSrc = (audioSourceMode === 'builtin');
+    const srcStart = (audioSourceMode === 'buffer') ? trimStart : 0;
+    const srcRate = srcBuf.sampleRate;
+    const srcC0 = srcBuf.getChannelData(0);
+    const srcC1 = srcBuf.numberOfChannels > 1 ? srcBuf.getChannelData(1) : srcC0;
+    const srcLen = srcBuf.length;
+
+    const outL = new Float32Array(totalOutSamples);
+    const outR = new Float32Array(totalOutSamples);
+    const fInS = enableFades ? Math.floor(Math.min(1.2, totalDur * 0.14) * targetRate) : 0;
+    const fOutS = enableFades ? Math.floor(Math.min(1.6, totalDur * 0.18) * targetRate) : 0;
+
+    for (let i = 0; i < totalOutSamples; i++) {
+      let env = 1.0;
+      if (fInS > 0 && i < fInS) env *= i / fInS;
+      if (fOutS > 0 && i > totalOutSamples - fOutS) env *= Math.max(0, (totalOutSamples - i) / fOutS);
+
+      const srcPos = (srcStart + i / targetRate) * srcRate;
+      const idx0 = Math.floor(srcPos);
+      const frac = srcPos - idx0;
+      if (loopSrc) {
+        const a0 = idx0 % srcLen, a1 = (idx0 + 1) % srcLen;
+        outL[i] = (srcC0[a0] + (srcC0[a1] - srcC0[a0]) * frac) * env;
+        outR[i] = (srcC1[a0] + (srcC1[a1] - srcC1[a0]) * frac) * env;
+      } else if (idx0 >= 0 && idx0 < srcLen) {
+        const a1 = Math.min(srcLen - 1, idx0 + 1);
+        outL[i] = (srcC0[idx0] + (srcC0[a1] - srcC0[idx0]) * frac) * env;
+        outR[i] = (srcC1[idx0] + (srcC1[a1] - srcC1[idx0]) * frac) * env;
+      }
+    }
+
+    const aChunks = [];
+    let aDesc = null;
+    let aErr = null;
+    const aEnc = new AudioEncoder({
+      output: (chunk, meta) => {
+        if (!aDesc && meta && meta.decoderConfig && meta.decoderConfig.description) {
+          aDesc = new Uint8Array(meta.decoderConfig.description);
+        }
+        const d = new Uint8Array(chunk.byteLength);
+        chunk.copyTo(d);
+        aChunks.push({ data: d });
+      },
+      error: (e) => { aErr = e; }
+    });
+    aEnc.configure(cfg);
+
+    for (let pos = 0; pos < totalOutSamples; pos += frameSize) {
+      if (aErr) break;
+      const n = Math.min(frameSize, totalOutSamples - pos);
+      const planar = new Float32Array(n * 2);
+      planar.set(outL.subarray(pos, pos + n), 0);
+      planar.set(outR.subarray(pos, pos + n), n);
+      const ad = new AudioData({
+        format: 'f32-planar',
+        sampleRate: targetRate,
+        numberOfFrames: n,
+        numberOfChannels: 2,
+        timestamp: Math.round((pos / targetRate) * 1000000),
+        data: planar
+      });
+      aEnc.encode(ad);
+      ad.close();
+    }
+    await aEnc.flush();
+    aEnc.close();
+
+    if (aErr || !aChunks.length) return null;
+    return {
+      chunks: aChunks,
+      sampleRate: targetRate,
+      channels: 2,
+      codec: kind,
+      frameSamples: frameSize,
+      description: aDesc
+    };
+  }
+
+  // =========================================================================
+  // FFMPEG.WASM SINGLE-THREADED LOADER (100% GitHub Pages Compatible!)
+  // =========================================================================
+  let ffmpegInstance = null;
+  let ffmpegScriptLoaded = false;
+
+  function loadClassicScript(url) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = url;
+      s.crossOrigin = 'anonymous';
+      s.onload = () => resolve();
+      s.onerror = () => { s.remove(); reject(new Error('Script load failed: ' + url)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function fetchAsBlobURL(url, mime, onProg) {
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + url);
+    if (onProg && res.body && res.body.getReader) {
+      const total = parseInt(res.headers.get('content-length') || '0', 10) || 32000000;
+      const reader = res.body.getReader();
+      const parts = [];
+      let loaded = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          parts.push(value);
+          loaded += value.byteLength;
+          onProg(Math.min(1, loaded / total));
+        }
+      }
+      return URL.createObjectURL(new Blob(parts, { type: mime }));
+    }
+    const ab = await res.arrayBuffer();
+    return URL.createObjectURL(new Blob([ab], { type: mime }));
+  }
+
+  async function getFFmpeg(onStatusProgress) {
+    if (ffmpegInstance) return ffmpegInstance;
+
+    const sources = [
+      { base: 'https://cdn.jsdelivr.net/npm', ffVer: '0.12.6',  coreVer: '0.12.6' },
+      { base: 'https://unpkg.com',            ffVer: '0.12.6',  coreVer: '0.12.6' },
+      { base: 'https://cdn.jsdelivr.net/npm', ffVer: '0.12.10', coreVer: '0.12.6' }
+    ];
+    let lastErr = null;
+
+    for (let m = 0; m < sources.length; m++) {
+      const src = sources[m];
+      try {
+        if (!ffmpegScriptLoaded || !window.FFmpegWASM || !window.FFmpegWASM.FFmpeg) {
+          onStatusProgress('⚙️ FFmpeg इंजन लोड हो रहा है...', 4);
+          await loadClassicScript(src.base + '/@ffmpeg/ffmpeg@' + src.ffVer + '/dist/umd/ffmpeg.js');
+          ffmpegScriptLoaded = true;
+        }
+        if (!window.FFmpegWASM || !window.FFmpegWASM.FFmpeg) {
+          throw new Error('FFmpegWASM global missing');
+        }
+
+        onStatusProgress('⚙️ FFmpeg वर्कर तैयार हो रहा है...', 8);
+        const classWorkerURL = await fetchAsBlobURL(
+          src.base + '/@ffmpeg/ffmpeg@' + src.ffVer + '/dist/umd/814.ffmpeg.js',
+          'text/javascript'
+        );
+        const coreURL = await fetchAsBlobURL(
+          src.base + '/@ffmpeg/core@' + src.coreVer + '/dist/umd/ffmpeg-core.js',
+          'text/javascript'
+        );
+        const wasmURL = await fetchAsBlobURL(
+          src.base + '/@ffmpeg/core@' + src.coreVer + '/dist/umd/ffmpeg-core.wasm',
+          'application/wasm',
+          (frac) => {
+            onStatusProgress('⬇️ FFmpeg कोर लोड हो रहा है (' + Math.round(frac * 100) + '%) — सिर्फ़ पहली बार...', 10 + frac * 18);
+          }
+        );
+
+        const ff = new window.FFmpegWASM.FFmpeg();
+        await Promise.race([
+          ff.load({ classWorkerURL, coreURL, wasmURL }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('FFmpeg load timeout')), 25000))
+        ]);
+        ffmpegInstance = ff;
+        return ff;
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    throw lastErr || new Error('FFmpeg CDN unreachable');
+  }
+
+  async function safeDel(ff, name) {
+    try { await ff.deleteFile(name); } catch (e) {}
+  }
+
+  function resetFFmpegWorker() {
+    if (ffmpegInstance) {
+      try { ffmpegInstance.terminate(); } catch (e) {}
+      ffmpegInstance = null;
+    }
+  }
+
+  async function prepareAudioInFFmpeg(ff) {
+    await safeDel(ff, 'audio_in.wav');
+    await safeDel(ff, 'audio_in.m4a');
+
+    if (audioSourceMode === 'buffer' && customAudioBuf) {
+      const wavBlob = audioBufToWav(customAudioBuf, trimStart, totalDur, false);
+      await ff.writeFile('audio_in.wav', new Uint8Array(await wavBlob.arrayBuffer()));
+      return { filename: 'audio_in.wav', copyAudio: false };
+    }
+
+    if (audioSourceMode === 'videoEl' && selectedMediaFile && selectedMediaFile.size <= 95 * 1024 * 1024) {
+      const extMatch = (selectedMediaFile.name || '').match(/\.([a-z0-9]{2,5})$/i);
+      const rawName = 'raw_media.' + (extMatch ? extMatch[1].toLowerCase() : 'mp4');
+      await safeDel(ff, rawName);
+      await ff.writeFile(rawName, new Uint8Array(await selectedMediaFile.arrayBuffer()));
+
+      const fIn = Math.min(1.2, totalDur * 0.14);
+      const fOut = Math.min(1.6, totalDur * 0.18);
+      const fOutStart = Math.max(0.1, totalDur - fOut);
+      const args = [
+        '-ss', trimStart.toFixed(2),
+        '-t', totalDur.toFixed(3),
+        '-i', rawName,
+        '-vn', '-ac', '2', '-ar', '44100'
+      ];
+      if (enableFades) {
+        args.push('-af', 'afade=t=in:st=0:d=' + fIn.toFixed(2) + ',afade=t=out:st=' + fOutStart.toFixed(2) + ':d=' + fOut.toFixed(2));
+      }
+      args.push('-c:a', 'aac', '-b:a', '192k', '-y', 'audio_in.m4a');
+
+      const rc = await ff.exec(args);
+      await safeDel(ff, rawName);
+      if (rc === 0) return { filename: 'audio_in.m4a', copyAudio: true };
+    }
+
+    initAudioNodesOnly();
+    const builtBuf = buildFestiveLoopBuffer();
+    const wavBlob = audioBufToWav(builtBuf, 0, totalDur, true);
+    await ff.writeFile('audio_in.wav', new Uint8Array(await wavBlob.arrayBuffer()));
+    return { filename: 'audio_in.wav', copyAudio: false };
+  }
+
+  function canvasToJpegUint8(cvs, quality) {
+    return new Promise((resolve, reject) => {
+      cvs.toBlob(async function (blob) {
+        if (!blob) { reject(new Error('toBlob failed')); return; }
+        try { resolve(new Uint8Array(await blob.arrayBuffer())); }
+        catch (e) { reject(e); }
+      }, 'image/jpeg', quality);
+    });
+  }
+
+  // =========================================================================
+  // TIER 1: HARDWARE WEBCODECS H.264 (AVC FORMAT + CONSTANT HIGH BITRATE!)
+  //         + PURE-JS MP4 MUXER (ZERO RAW .H264 BUGS, ZERO FREEZE, TRUE HD SIZE!)
+  // =========================================================================
+  async function findWebCodecsH264Config(q) {
+    if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
+    for (let i = 0; i < q.codecs.length; i++) {
+      const codec = q.codecs[i];
+      const candidates = [
+        { codec, width: q.w, height: q.h, bitrate: q.bps, framerate: q.fps, bitrateMode: 'constant', hardwareAcceleration: 'prefer-hardware', avc: { format: 'avc' } },
+        { codec, width: q.w, height: q.h, bitrate: q.bps, framerate: q.fps, bitrateMode: 'variable', hardwareAcceleration: 'prefer-hardware', avc: { format: 'avc' } },
+        { codec, width: q.w, height: q.h, bitrate: q.bps, framerate: q.fps, avc: { format: 'avc' } }
+      ];
+      for (let cIdx = 0; cIdx < candidates.length; cIdx++) {
+        try {
+          const sup = await VideoEncoder.isConfigSupported(candidates[cIdx]);
+          if (sup && sup.supported) return candidates[cIdx];
+        } catch (e) {}
+      }
+    }
+    return null;
+  }
+
+  async function runHardwareWebCodecsMP4(q) {
+    const cfg = await findWebCodecsH264Config(q);
+    if (!cfg) return null;
+
+    const fps = q.fps;
+    const totalFrames = Math.max(fps, Math.round(totalDur * fps));
+    const frameDurUs = Math.round(1000000 / fps);
+
+    exportCvs = document.createElement('canvas');
+    exportCvs.width = q.w;
+    exportCvs.height = q.h;
+    exportCtx = exportCvs.getContext('2d', { alpha: false });
+    exportCtx.imageSmoothingEnabled = true;
+    exportCtx.imageSmoothingQuality = 'high';
+
+    const videoChunks = [];
+    let videoDescription = null;
+    let totalVideoBytes = 0;
+    let encError = null;
+
+    const encoder = new VideoEncoder({
+      output: (chunk, meta) => {
+        if (!videoDescription && meta && meta.decoderConfig && meta.decoderConfig.description) {
+          videoDescription = new Uint8Array(meta.decoderConfig.description);
+        }
+        const out = new Uint8Array(chunk.byteLength);
+        chunk.copyTo(out);
+        videoChunks.push({
+          data: out,
+          key: (chunk.type === 'key'),
+          ts: chunk.timestamp
+        });
+        totalVideoBytes += out.byteLength;
+      },
+      error: (e) => { encError = e; }
+    });
+
+    encoder.configure(cfg);
+
+    for (let i = 0; i < totalFrames; i++) {
+      if (cancelExportFlag) {
+        try { encoder.close(); } catch (e) {}
+        throw new Error('CANCELLED');
+      }
+      if (encError) throw encError;
+
+      // Strict queue limit (<= 1) so Android MediaCodec NEVER drops frames!
+      let guard = 0;
+      while (encoder.encodeQueueSize > 1 && guard < 250) {
+        await sleep(10);
+        guard++;
+      }
+
+      const t = Math.min(totalDur, i / fps);
+      paintFrame(exportCtx, q.w, q.h, t, true);
+
+      const vf = new VideoFrame(exportCvs, {
+        timestamp: i * frameDurUs,
+        duration: frameDurUs
+      });
+      encoder.encode(vf, { keyFrame: (i % fps === 0) });
+      vf.close();
+
+      if (i % 5 === 0 || i === totalFrames - 1) {
+        ctx.drawImage(exportCvs, 0, 0, W, H);
+        const pct = 8 + ((i + 1) / totalFrames) * 72;
+        progFill.style.width = pct.toFixed(1) + '%';
+        recSec.textContent = Math.round(((i + 1) / totalFrames) * 100) + '%';
+        setStatus('⚡ हार्डवेयर ' + q.label + ' रेंडर: फ़्रेम ' + (i + 1) + '/' + totalFrames + '...');
+        await sleep(0);
+      }
+    }
+
+    await encoder.flush();
+    encoder.close();
+    releaseExportCanvas();
+
+    // STRICT INTEGRITY GATE:
+    // Reject if hardware encoder dropped frames (>3%) or failed to emit avcC!
+    if (encError || !videoDescription || videoDescription.byteLength < 7 || videoChunks.length < Math.floor(totalFrames * 0.97)) {
+      return null;
+    }
+
+    setStatus('🎵 ऑडियो + ' + q.label + ' MP4 पैक किया जा रहा है...');
+    progFill.style.width = '86%';
+
+    // Priority A: Native WebCodecs AAC-LC -> Instant Universal MP4!
+    const aacResult = await encodeAudioWithWebCodecs('aac');
+    if (aacResult && aacResult.chunks.length > 0) {
+      const finalMp4 = buildMp4Blob({
+        videoChunks,
+        videoDescription,
+        audioChunks: aacResult.chunks,
+        audioSampleRate: aacResult.sampleRate,
+        audioChannels: aacResult.channels,
+        audioCodec: 'aac',
+        audioFrameSamples: aacResult.frameSamples,
+        audioDescription: aacResult.description,
+        width: q.w,
+        height: q.h,
+        fps
+      });
+      progFill.style.width = '100%';
+      return { blob: finalMp4, frames: videoChunks.length, label: q.label + ' MP4 (हार्डवेयर HD)' };
+    }
+
+    // Priority B: FFmpeg.wasm (-c:v copy -c:a aac) -> Universal H.264 + AAC MP4!
+    try {
+      const ff = await getFFmpeg((msg, pct) => {
+        setStatus(msg);
+        progFill.style.width = Math.min(92, 82 + pct * 0.3).toFixed(1) + '%';
+      });
+      const vidOnlyBlob = buildMp4Blob({
+        videoChunks,
+        videoDescription,
+        width: q.w,
+        height: q.h,
+        fps
+      });
+
+      await safeDel(ff, 'video_only.mp4');
+      await safeDel(ff, 'output.mp4');
+      await ff.writeFile('video_only.mp4', new Uint8Array(await vidOnlyBlob.arrayBuffer()));
+      const audioInfo = await prepareAudioInFFmpeg(ff);
+      progFill.style.width = '94%';
+
+      const rc = await ff.exec([
+        '-i', 'video_only.mp4',
+        '-i', audioInfo.filename,
+        '-map', '0:v:0',
+        '-map', '1:a:0',
+        '-c:v', 'copy',
+        '-c:a', audioInfo.copyAudio ? 'copy' : 'aac',
+        ...(audioInfo.copyAudio ? [] : ['-b:a', '192k']),
+        '-movflags', '+faststart',
+        '-t', totalDur.toFixed(3),
+        '-y', 'output.mp4'
+      ]);
+
+      await safeDel(ff, 'video_only.mp4');
+      await safeDel(ff, audioInfo.filename);
+      if (rc === 0) {
+        const outData = await ff.readFile('output.mp4');
+        await safeDel(ff, 'output.mp4');
+        if (outData && outData.byteLength > 1000) {
+          progFill.style.width = '100%';
+          return {
+            blob: new Blob([new Uint8Array(outData)], { type: 'video/mp4' }),
+            frames: videoChunks.length,
+            label: q.label + ' MP4 (हार्डवेयर + FFmpeg)'
+          };
+        }
+      }
+      await safeDel(ff, 'output.mp4');
+    } catch (ffMuxErr) {
+      // FFmpeg unavailable -> continue seamlessly to Priority C (WebCodecs Opus in MP4)!
+    }
+
+    // Priority C: WebCodecs Opus-in-MP4 (Pure-JS ISO-BMFF — ZERO CDN needed, STILL TRUE 1080p/2K/4K Hardware MP4!)
+    const opusResult = await encodeAudioWithWebCodecs('opus');
+    if (opusResult && opusResult.chunks.length > 0) {
+      const opusMp4 = buildMp4Blob({
+        videoChunks,
+        videoDescription,
+        audioChunks: opusResult.chunks,
+        audioSampleRate: opusResult.sampleRate,
+        audioChannels: opusResult.channels,
+        audioCodec: 'opus',
+        audioFrameSamples: opusResult.frameSamples,
+        audioDescription: opusResult.description,
+        width: q.w,
+        height: q.h,
+        fps
+      });
+      progFill.style.width = '100%';
+      return { blob: opusMp4, frames: videoChunks.length, label: q.label + ' MP4 (हार्डवेयर प्रो)' };
+    }
+
+    return null;
+  }
+
+  // =========================================================================
+  // TIER 2: FFMPEG.WASM ANTI-CRASH MICRO-BATCH MPEG-TS (.ts) + libx264 (-crf 17)
+  // Using .ts segments + explicit concat durations = 100% ZERO MID-VIDEO FREEZE!
+  // =========================================================================
+  async function runFFmpegMicroBatchMP4(q, ff) {
+    const fps = 24;
+    const totalFrames = Math.max(fps, Math.round(totalDur * fps));
+    const batchSize = q.batchF;
+    const totalBatches = Math.ceil(totalFrames / batchSize);
+
+    exportCvs = document.createElement('canvas');
+    exportCvs.width = q.w;
+    exportCvs.height = q.h;
+    exportCtx = exportCvs.getContext('2d', { alpha: false });
+    exportCtx.imageSmoothingEnabled = true;
+    exportCtx.imageSmoothingQuality = 'high';
+
+    const segEntries = [];
+
+    try {
+      for (let b = 0; b < totalBatches; b++) {
+        if (cancelExportFlag) throw new Error('CANCELLED');
+        const startF = b * batchSize;
+        const endF = Math.min(totalFrames, startF + batchSize);
+        const batchCount = endF - startF;
+
+        for (let j = 0; j < batchCount; j++) {
+          if (cancelExportFlag) throw new Error('CANCELLED');
+          const fIdx = startF + j;
+          const t = Math.min(totalDur, fIdx / fps);
+          paintFrame(exportCtx, q.w, q.h, t, true);
+
+          const jpgBytes = await canvasToJpegUint8(exportCvs, q.jpgQ);
+          await ff.writeFile('f_' + String(j + 1).padStart(4, '0') + '.jpg', jpgBytes);
+
+          if (j % 4 === 0 || j === batchCount - 1) {
+            ctx.drawImage(exportCvs, 0, 0, W, H);
+            const pct = 28 + ((fIdx + 1) / totalFrames) * 58;
+            progFill.style.width = pct.toFixed(1) + '%';
+            recSec.textContent = Math.round(((fIdx + 1) / totalFrames) * 100) + '%';
+            setStatus('🎞️ FFmpeg बैच ' + (b + 1) + '/' + totalBatches + ' • ' + q.label + ' फ़्रेम ' + (fIdx + 1) + '/' + totalFrames + '...');
+            await sleep(0);
+          }
+        }
+
+        const segName = 'seg_' + b + '.ts';
+        setStatus('⚙️ FFmpeg बैच ' + (b + 1) + '/' + totalBatches + ' हाई-क्वालिटी पैक हो रहा है...');
+        const rc = await ff.exec([
+          '-framerate', String(fps),
+          '-i', 'f_%04d.jpg',
+          '-c:v', 'libx264',
+          '-preset', 'ultrafast',
+          '-profile:v', 'baseline',
+          '-crf', String(q.crf),
+          '-g', String(fps),
+          '-keyint_min', String(fps),
+          '-sc_threshold', '0',
+          '-bf', '0',
+          '-pix_fmt', 'yuv420p',
+          '-x264-params', 'ref=1:rc-lookahead=4:threads=1',
+          '-f', 'mpegts',
+          '-y', segName
+        ]);
+
+        for (let j = 0; j < batchCount; j++) {
+          await safeDel(ff, 'f_' + String(j + 1).padStart(4, '0') + '.jpg');
+        }
+        await sleep(15);
+
+        if (rc !== 0) throw new Error('FFmpeg batch encode failed (rc=' + rc + ')');
+        segEntries.push({ name: segName, dur: (batchCount / fps).toFixed(6) });
+      }
+
+      releaseExportCanvas();
+
+      setStatus('🎵 FFmpeg फाइनल ऑडियो + ' + q.label + ' MP4 जोड़ रहा है...');
+      progFill.style.width = '91%';
+
+      const audioInfo = await prepareAudioInFFmpeg(ff);
+      await safeDel(ff, 'output.mp4');
+
+      const listLines = [];
+      for (let i = 0; i < segEntries.length; i++) {
+        listLines.push("file '" + segEntries[i].name + "'");
+        listLines.push('duration ' + segEntries[i].dur);
+      }
+      await ff.writeFile('concat.txt', new TextEncoder().encode(listLines.join('\n')));
+
+      const muxRc = await ff.exec([
+        '-f', 'concat',
+        '-safe', '0',
+        '-i', 'concat.txt',
+        '-i', audioInfo.filename,
+        '-map', '0:v:0',
+        '-map', '1:a:0',
+        '-c:v', 'copy',
+        '-c:a', audioInfo.copyAudio ? 'copy' : 'aac',
+        ...(audioInfo.copyAudio ? [] : ['-b:a', '192k']),
+        '-movflags', '+faststart',
+        '-t', totalDur.toFixed(3),
+        '-y', 'output.mp4'
+      ]);
+
+      for (let i = 0; i < segEntries.length; i++) await safeDel(ff, segEntries[i].name);
+      await safeDel(ff, 'concat.txt');
+      await safeDel(ff, audioInfo.filename);
+
+      if (muxRc !== 0) {
+        await safeDel(ff, 'output.mp4');
+        throw new Error('FFmpeg final mux failed');
+      }
+
+      const outData = await ff.readFile('output.mp4');
+      await safeDel(ff, 'output.mp4');
+      progFill.style.width = '100%';
+      return {
+        blob: new Blob([new Uint8Array(outData)], { type: 'video/mp4' }),
+        frames: totalFrames,
+        label: q.label + ' MP4 (FFmpeg सेफ़)'
+      };
+    } catch (err) {
+      for (let i = 0; i < segEntries.length; i++) await safeDel(ff, segEntries[i].name);
+      await safeDel(ff, 'concat.txt');
+      throw err;
+    }
+  }
+
+  // =========================================================================
+  // TIER 3: OFFLINE LIVE RECORDER BACKUP (DOM-Attached Canvas -> Zero Freeze!)
+  // =========================================================================
+  async function runOfflineLiveRecorder(q) {
+    if (typeof MediaRecorder === 'undefined' || typeof canvas.captureStream !== 'function') {
+      throw new Error('MediaRecorder unsupported');
+    }
+    const liveW = Math.min(1440, q.w);
+    const liveH = Math.min(2560, q.h);
+    const liveLabel = liveW < q.w ? '2K QHD (लाइव)' : q.label;
+
+    isOfflineExporting = false;
+    isRecording = true;
+    exportCvs = document.createElement('canvas');
+    exportCvs.width = liveW;
+    exportCvs.height = liveH;
+    exportCvs.style.cssText = 'position:fixed;top:0;left:-9999px;width:2px;height:2px;opacity:0.001;pointer-events:none;';
+    document.body.appendChild(exportCvs);
+    exportCtx = exportCvs.getContext('2d', { alpha: false });
+
+    playTime = 0;
+    paintFrame(exportCtx, liveW, liveH, 0, true);
+    const okAudio = await startAudio(0, false);
+
+    const vStream = exportCvs.captureStream(30);
+    let aTracks = (okAudio && streamDest) ? streamDest.stream.getAudioTracks() : [];
+    if (!aTracks.length && audioSourceMode === 'videoEl') {
+      try {
+        const cap = extractVideo.captureStream ? extractVideo.captureStream() : null;
+        if (cap) aTracks = cap.getAudioTracks();
+      } catch (e) {}
+    }
+    const mixed = new MediaStream([...vStream.getVideoTracks(), ...aTracks]);
+    const mimes = [
+      'video/mp4;codecs=avc1.64002a,mp4a.40.2',
+      'video/mp4;codecs=avc1.42E02a,mp4a.40.2',
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    const picked = (typeof MediaRecorder.isTypeSupported === 'function')
+      ? (mimes.find(m => MediaRecorder.isTypeSupported(m)) || '')
+      : '';
+
+    let rec;
+    try {
+      rec = picked
+        ? new MediaRecorder(mixed, { mimeType: picked, videoBitsPerSecond: q.bps, audioBitsPerSecond: 192000 })
+        : new MediaRecorder(mixed, { videoBitsPerSecond: q.bps, audioBitsPerSecond: 192000 });
+    } catch (e) {
+      rec = new MediaRecorder(mixed);
+    }
+
+    return await new Promise((resolve, reject) => {
+      const chunks = [];
+      let poll = null, stopTimer = null, stopped = false;
+
+      function doStop() {
+        if (stopped) return;
+        stopped = true;
+        clearInterval(poll); clearTimeout(stopTimer);
+        if (rec.state === 'recording') {
+          try { rec.stop(); } catch (e) {}
+        }
+      }
+
+      rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+      rec.onerror = () => { clearInterval(poll); clearTimeout(stopTimer); stopAudio(); reject(new Error('Live recorder error')); };
+      rec.onstop = async () => {
+        clearInterval(poll); clearTimeout(stopTimer);
+        const actualMs = Math.max(500, Math.round(performance.now() - recStartPerf));
+        const exactMs = Math.abs(actualMs - targetMs) < 400 ? targetMs : actualMs;
+        stopAudio();
+        if (cancelExportFlag) { reject(new Error('CANCELLED')); return; }
+        if (!chunks.length) { reject(new Error('Empty recording')); return; }
+        const mt = rec.mimeType || picked || 'video/webm';
+        const ext = mt.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+        let blob = new Blob(chunks, { type: mt });
+        if (ext === 'webm') blob = await patchWebmDuration(blob, exactMs);
+        resolve({ blob, ext, label: liveLabel, durSec: exactMs / 1000 });
+      };
+
+      const targetMs = Math.round(totalDur * 1000);
+      recStartPerf = performance.now();
+      rec.start(1000);
+      stopTimer = setTimeout(doStop, targetMs);
+      poll = setInterval(() => {
+        if (cancelExportFlag) { doStop(); return; }
+        const elMs = performance.now() - recStartPerf;
+        progFill.style.width = Math.min(100, (elMs / targetMs) * 100).toFixed(1) + '%';
+        recSec.textContent = String(Math.max(0, Math.ceil((targetMs - elMs) / 1000))).padStart(2, '0') + 's';
+        if (elMs >= targetMs) doStop();
+      }, 50);
+    });
+  }
+
+  // =========================================================================
+  // MAIN EXPORT DISPATCHER (Zero-Freeze, True HD/2K/4K MP4!)
+  // =========================================================================
+  exportVidBtn.addEventListener('click', async function () {
+    if (isRecording || isOfflineExporting) return;
+
+    const q = QUALITIES[qualityKey];
+    cancelExportFlag = false;
+    isOfflineExporting = true;
+    stopAudio();
+
+    exportVidBtn.disabled = true;
+    playBtn.disabled = true;
+    cancelExportBtn.classList.add('show');
+    liveDot.classList.add('rec');
+    recTag.classList.add('show');
+    recQualTag.textContent = q.label;
+    recSec.textContent = '0%';
+    progBg.classList.add('show');
+    progFill.style.width = '2%';
+    stageTitle.textContent = q.label + ' MP4 बन रहा है...';
+
+    try {
+      if (exportEngine === 'live') {
+        setStatus('📹 ऑफ़लाइन लाइव रिकॉर्डर से ' + totalDur.toFixed(1) + 's रील बन रही है...');
+        const liveRes = await runOfflineLiveRecorder(q);
+        resetRecUI();
+        showResult('video', liveRes.blob, liveRes.ext, '🎉 आपकी ' + liveRes.label + ' (' + liveRes.durSec.toFixed(1) + 's) रील तैयार है!', liveRes.durSec);
+        setStatus('🎉 ' + liveRes.label + ' (' + fmtClock(liveRes.durSec) + ') रील तैयार है!');
+        return;
+      }
+
+      let resultObj = null;
+      if (exportEngine === 'auto') {
+        try {
+          resultObj = await runHardwareWebCodecsMP4(q);
+        } catch (hwErr) {
+          if (hwErr && hwErr.message === 'CANCELLED') throw hwErr;
+          releaseExportCanvas();
+          resultObj = null;
+        }
+      }
+
+      if (!resultObj) {
+        let ff = null;
+        try {
+          ff = await getFFmpeg((msg, pct) => {
+            setStatus(msg);
+            progFill.style.width = pct.toFixed(1) + '%';
+          });
+        } catch (cdnErr) {
+          setStatus('ℹ️ FFmpeg CDN उपलब्ध नहीं — ऑफ़लाइन लाइव रिकॉर्डर से सेव हो रहा है...');
+          const liveRes = await runOfflineLiveRecorder(q);
+          resetRecUI();
+          showResult('video', liveRes.blob, liveRes.ext, '🎉 आपकी ' + liveRes.label + ' (' + liveRes.durSec.toFixed(1) + 's) रील तैयार है!', liveRes.durSec);
+          setStatus('🎉 ' + liveRes.label + ' (' + fmtClock(liveRes.durSec) + ') रील तैयार है!');
+          return;
+        }
+
+        const tryOrder = (qualityKey === '4k')
+          ? [QUALITIES['4k'], QUALITIES['2k'], QUALITIES['1080p']]
+          : (qualityKey === '2k')
+            ? [QUALITIES['2k'], QUALITIES['1080p']]
+            : [q];
+
+        for (let k = 0; k < tryOrder.length; k++) {
+          const curQ = tryOrder[k];
+          if (cancelExportFlag) throw new Error('CANCELLED');
+          if (k > 0) {
+            setStatus('ℹ️ RAM बचाने के लिए ' + curQ.label + ' FFmpeg सेफ़ मोड में सेव हो रहा है...');
+            recQualTag.textContent = curQ.label;
+            resetFFmpegWorker();
+            ff = await getFFmpeg((msg, pct) => { setStatus(msg); progFill.style.width = pct.toFixed(1) + '%'; });
+          }
+          try {
+            resultObj = await runFFmpegMicroBatchMP4(curQ, ff);
+            break;
+          } catch (batchErr) {
+            if (batchErr && batchErr.message === 'CANCELLED') throw batchErr;
+            releaseExportCanvas();
+            resetFFmpegWorker();
+            if (k === tryOrder.length - 1) throw batchErr;
+          }
+        }
+      }
+
+      resetRecUI();
+      showResult(
+        'video',
+        resultObj.blob,
+        'mp4',
+        '🎉 आपकी ' + resultObj.label + ' (' + totalDur.toFixed(1) + 's) तैयार है!',
+        totalDur,
+        resultObj.frames + ' फ़्रेम'
+      );
+      setStatus('🎉 ' + resultObj.label + ' (' + fmtClock(totalDur) + ' • ' + resultObj.frames + ' फ़्रेम) बिना रुके तैयार है!');
+    } catch (err) {
+      stopAudio();
+      resetRecUI();
+      if (err && err.message === 'CANCELLED') {
+        setStatus('⏹️ वीडियो एक्सपोर्ट रोक दिया गया।');
+      } else {
+        setStatus('⚠️ एक्सपोर्ट में बाधा आई (' + (err && err.message ? err.message.slice(0, 60) : 'मेमोरी सीमित') + ') — कृपया "FFmpeg सेफ़ बैच" चुनकर प्रयास करें।', true);
+      }
+    }
+  });
+
+  shareBtn.addEventListener('click', async function () {
+    const txt = '365/365 → 1/365 • Happy New Year 2027 ✨🎆\n' + (shayariInp.value.trim() || wishLineInp.value.trim()) + '\n\nअपनी फ़ोटो से 4K रील बनाएँ 👇\n' + location.href;
+    if (navigator.share && latestBlob) {
+      try {
+        const f = new File([latestBlob], latestName, { type: latestMime });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) {
+          await navigator.share({ title: '2026→2027 4K Viral Reel ✨', text: txt, files: [f] });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  });
+
+  closeModalBtn.addEventListener('click', function () {
+    outVid.pause();
+    outModal.classList.remove('open');
+  });
+  outModal.addEventListener('click', function (e) {
+    if (e.target === outModal) {
+      outVid.pause();
+      outModal.classList.remove('open');
+    }
+  });
+
+  // Boot default 15s + 1080p
+  applyDuration(15);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
